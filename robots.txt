@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://974hamzaraf.github.io/signalcute/sitemap.xml
