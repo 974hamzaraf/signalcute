@@ -1,17 +1,92 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Order Confirmation & Delivery — SignalCut</title>
-<style>body{background:#0b0f19;color:#e5edf8;font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:48px 22px;line-height:1.7}a{color:#38bdf8}</style>
-</head><body>
-<h1>Thank you for your order.</h1>
-<p>Your product URL(s) and niche notes were collected directly at checkout — you do not need to submit a separate form.</p>
-<h2>What happens next</h2>
-<ul>
-<li><strong>Within 12 hours</strong> (usually much faster): our team confirms your niche and checks competitor ads on Meta Ad Library (US) for your exact sub-category.</li>
-<li><strong>Delivery (24h for single packs / 48h for agency batches):</strong> your Creative Intelligence Pack PDF is sent directly to the email address used at Whop checkout.</li>
-<li><strong>White-label batch buyers:</strong> if you want unbranded PDFs or custom agency cover text, reply to the delivery email with your agency name/logo text.</li>
-</ul>
-<h2>Need to add context or pay via USDT/USDC?</h2>
-<p>Email <a href="mailto:d4structor.hd@gmail.com">d4structor.hd@gmail.com</a> with subject line <code>SignalCut Order</code> + your checkout email. A human replies to every order email.</p>
-<p><a href="index.html">← Back to SignalCut live samples &amp; portfolio</a></p>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Delivery &amp; Onboarding — SignalCut</title>
+<meta name="description" content="Already ordered a SignalCut pack? Submit your product URL and order email here. Delivered within 12, 24 or 48 hours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --paper: #F5F2EA; --card: #FCFBF7; --ink: #151412; --muted: #67635B; --signal: #D9361E; --line: rgba(21,20,18,.15); --serif: 'Instrument Serif', Georgia, serif; --sans: 'Inter', system-ui, sans-serif; --mono: 'JetBrains Mono', monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.55; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+header { border-bottom: 1px solid var(--ink); padding: 18px 0; display: flex; justify-content: space-between; align-items: center; }
+.brand { font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; }
+.brand span { display: inline-block; width: 22px; height: 22px; background: var(--ink); color: var(--paper); border-radius: 4px; text-align: center; line-height: 22px; margin-right: 8px; font-family: var(--serif); }
+a.back { font-size: 14px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); }
+section { padding: 56px 0 80px; }
+.kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--signal); margin-bottom: 14px; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 64px); line-height: 1.03; margin: 0 0 18px; letter-spacing: -.02em; }
+h1 em { color: var(--signal); font-style: italic; }
+.lead { font-size: 17px; color: #3C3A35; max-width: 650px; margin-bottom: 36px; }
+.card { background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; padding: 32px; margin-bottom: 28px; }
+.card h2 { font-family: var(--serif); font-size: 32px; font-weight: 400; margin: 0 0 16px; }
+label { display: block; font-size: 13px; font-weight: 600; margin: 16px 0 6px; }
+input, select, textarea { width: 100%; padding: 13px 14px; border: 1px solid #B9B4A8; border-radius: 4px; background: #fff; font: 15px var(--sans); color: var(--ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--ink); color: var(--paper); border: 0; border-radius: 5px; padding: 15px 24px; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; margin-top: 22px; }
+.btn.red { background: var(--signal); }
+.note { font-size: 13px; color: var(--muted); margin-top: 14px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 28px; }
+.step { border-top: 2px solid var(--ink); padding-top: 14px; }
+.step b { font-family: var(--mono); font-size: 12px; color: var(--signal); display: block; margin-bottom: 6px; }
+.step h3 { margin: 0 0 6px; font-size: 16px; }
+.step p { margin: 0; font-size: 14px; color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html"><span>S</span>SignalCut</a>
+    <a class="back" href="index.html">Back to studio</a>
+  </header>
+  <section>
+    <div class="kicker">Order onboarding</div>
+    <h1>Already checked out?<br><em>Send your product URL.</em></h1>
+    <p class="lead">Your delivery clock starts the moment we receive your product URL. Fill in your checkout email and product link below — your pre-filled email opens in one click, and our studio system builds and sends your PDF.</p>
+
+    <div class="card">
+      <h2>Submit your order details</h2>
+      <form id="onboardForm">
+        <label for="oEmail">Email used at Whop checkout</label>
+        <input id="oEmail" type="email" required placeholder="you@brand.com">
+        <label for="oPack">Pack ordered</label>
+        <select id="oPack">
+          <option value="Starter Pack ($39) — 12h">Starter Pack ($39) — 12h delivery</option>
+          <option value="Full Creative Pack ($149) — 24h">Full Creative Pack ($149) — 24h delivery</option>
+          <option value="Agency White-Label Batch ($349) — 48h">Agency White-Label Batch ($349) — 48h delivery</option>
+          <option value="Monthly Creative Retainer ($499/mo)">Monthly Creative Retainer ($499/mo)</option>
+        </select>
+        <label for="oUrl">Product URL(s) to analyze (required)</label>
+        <textarea id="oUrl" rows="3" required placeholder="https://yourbrand.com/products/hero-product"></textarea>
+        <label for="oNotes">Audience, market (US/EU), or notes (optional)</label>
+        <input id="oNotes" type="text" placeholder="Target market: US women 28-45, competitor is X...">
+        <button type="submit" class="btn red">Open pre-filled email to SignalCut</button>
+        <p class="note">Or copy your details and send them to <strong>d4structor.hd@gmail.com</strong>. Include your Whop order ID if you have it.</p>
+      </form>
+    </div>
+
+    <div class="steps">
+      <div class="step"><b>01 / SUBMIT</b><h3>We receive your URL</h3><p>Your 12h, 24h or 48h delivery window starts at that timestamp.</p></div>
+      <div class="step"><b>02 / RESEARCH</b><h3>Live ad &amp; product scrape</h3><p>We pull active competitor ads from Meta Ad Library plus your live product page specs.</p></div>
+      <div class="step"><b>03 / DELIVER</b><h3>PDF in your inbox</h3><p>Angles, 20 hooks, 9:16 scripts and testing roadmap. Late past deadline = 100% refunded.</p></div>
+    </div>
+  </section>
+  <footer>SignalCut · Independent creative research studio · Contact: <a href="mailto:d4structor.hd@gmail.com">d4structor.hd@gmail.com</a></footer>
+</div>
+<script>
+document.getElementById('onboardForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const em = document.getElementById('oEmail').value.trim();
+  const pk = document.getElementById('oPack').value;
+  const url = document.getElementById('oUrl').value.trim();
+  const notes = document.getElementById('oNotes').value.trim();
+  const subject = 'Order delivery — ' + pk + ' — ' + em;
+  const body = 'Hi SignalCut,\n\nI just completed checkout on Whop.\n\nCheckout email: ' + em + '\nPack: ' + pk + '\nProduct URL(s):\n' + url + '\nNotes: ' + (notes || 'None') + '\n\nThanks!';
+  window.location.href = 'mailto:d4structor.hd@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>

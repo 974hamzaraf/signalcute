@@ -7,10 +7,18 @@
     full: 'https://whop.com/checkout/ch_QDzEOOriVSOg50Q/',
     batch: 'https://whop.com/checkout/ch_TK37vht9jXZpL0P/',
     store: 'https://whop.com/signalcut-162e/',
+    retainer: 'https://whop.com/checkout/ch_N2R5Egqh6eXprQf/',
     delivery: 'https://974hamzaraf.github.io/signalcute/delivery.html'
   };
 
   const KB = [
+    {
+      tags: 'retainer monthly subscription recurring 499 weekly ongoing retainer mensuel abonnement',
+      q: 'Is there a monthly retainer?',
+      a_en: 'Yes — the <strong>Monthly Creative Retainer ($499/month)</strong> gives you 4 weekly creative drops per month (20 fresh hooks + 5 new 9:16 scripts every week = 80 hooks + 20 scripts/month) for up to 3 product URLs, with competitor ad monitoring and white-label included. Cancel anytime.',
+      a_fr: 'Oui — le <strong>Retainer Mensuel (499 $/mois)</strong> comprend 4 livraisons hebdomadaires par mois (20 nouveaux hooks + 5 scripts 9:16 par semaine, soit 80 hooks + 20 scripts/mois) pour jusqu'à 3 URL produit, veille concurrentielle et white-label inclus. Résiliable à tout moment.',
+      cta: { label: 'Subscribe — $499/mo', url: 'https://whop.com/checkout/ch_N2R5Egqh6eXprQf/' }
+    },
     {
       tags: '39 price cost starter cheap small trial budget how much tier prix combien essai',
       q: 'What is the $39 Starter Pack?',
