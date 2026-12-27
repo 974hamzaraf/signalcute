@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero-Budget AI Ad Factory — Building a Real Creative Pipeline for $0 | SignalCut</title>
+<meta name="description" content="A practical, replicable walkthrough of how I built a real AI creative intelligence and 9:16 video ad pipeline for $0 — Gemini free tier, Kokoro local TTS, Meta Ad Library scraping and FFmpeg — with every mistake included.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0b0f19; --card:#131a2b; --line:rgba(148,163,184,.18); --txt:#e5edf8; --muted:#9aa9be; --acc:#38bdf8; --green:#34d399; --amber:#fbbf24; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--txt); font-family:'Inter',system-ui,sans-serif; line-height:1.72; }
+  .wrap { max-width:860px; margin:0 auto; padding:40px 22px 90px; }
+  a { color:var(--acc); text-decoration:none; } a:hover { text-decoration:underline; }
+  .tag { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--green); background:rgba(52,211,153,.1); padding:5px 11px; border-radius:6px; border:1px solid rgba(52,211,153,.25); margin-bottom:18px; }
+  h1 { font-size:clamp(30px,5vw,46px); line-height:1.12; letter-spacing:-.03em; margin-bottom:20px; }
+  .meta { color:var(--muted); font-size:14px; margin-bottom:30px; border-bottom:1px solid var(--line); padding-bottom:22px; }
+  h2 { font-size:26px; letter-spacing:-.02em; margin:44px 0 14px; color:#fff; }
+  h3 { font-size:19px; margin:26px 0 8px; color:#e0f2fe; }
+  p { margin-bottom:16px; color:#d5dfeb; font-size:16px; }
+  ul, ol { margin:0 0 20px 24px; color:#d5dfeb; font-size:15.5px; }
+  li { margin-bottom:7px; }
+  pre { background:#080c14; border:1px solid var(--line); border-radius:12px; padding:18px 20px; overflow-x:auto; font-family:'JetBrains Mono',monospace; font-size:13px; line-height:1.6; color:#a5f3fc; margin:16px 0 24px; }
+  code { font-family:'JetBrains Mono',monospace; font-size:13.5px; background:rgba(56,189,248,.1); color:#7dd3fc; padding:2px 6px; border-radius:4px; }
+  pre code { background:none; color:inherit; padding:0; }
+  .box { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--acc); border-radius:12px; padding:20px 24px; margin:22px 0; }
+  .box.warn { border-left-color:var(--amber); }
+  .box.ok { border-left-color:var(--green); }
+  .flow { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:24px 0; }
+  .step { background:var(--card); border:1px solid rgba(56,189,248,.3); border-radius:10px; padding:12px 10px; text-align:center; font-size:12.5px; font-weight:600; }
+  .step b { display:block; color:var(--acc); font-family:'JetBrains Mono',monospace; font-size:11px; margin-bottom:5px; }
+  .vids { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:20px 0; }
+  .vids video { width:100%; border-radius:12px; background:#000; border:1px solid var(--line); aspect-ratio:9/16; }
+  table { width:100%; border-collapse:collapse; margin:18px 0 26px; font-size:14px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); }
+  th { color:var(--acc); font-family:'JetBrains Mono',monospace; font-size:12px; }
+  .links { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 24px; }
+  .btn { background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.35); color:#7dd3fc; padding:9px 15px; border-radius:8px; font-weight:600; font-size:14px; }
+  footer { margin-top:60px; padding-top:24px; border-top:1px solid var(--line); color:var(--muted); font-size:13.5px; }
+  @media(max-width:700px){ .flow{grid-template-columns:repeat(2,1fr);} .vids{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">AI in Action · Submitted to Superteam Ukraine · @SuperteamUA</span>
+  <h1>Zero-Budget AI Ad Factory: How I Built a Working Creative Pipeline for $0.00 (and Everything That Broke on the Way)</h1>
+  <div class="meta">
+    Published December 27, 2026 · Author: Hamza (SignalCut) · Format: Technical walkthrough &amp; tutorial<br>
+    Tagged community/sponsor: <a href="https://x.com/SuperteamUA" target="_blank" rel="noopener">Superteam Ukraine (@SuperteamUA)</a> — submitted via public tutorial format per bounty rules (no X account required).
+  </div>
+
+  <p>Most “AI side hustle” threads show screenshots of money and none of the plumbing. Here is the opposite: a pipeline I actually ran end-to-end on one Windows PC today to produce three <strong>Creative Intelligence Packs</strong> (20 hooks, 5 angles, 5 full video scripts, and competitor ad teardowns each) plus <strong>six rendered 9:16 video ads with voiceover</strong>, hosted publicly with a $0 software budget.</p>
+
+  <p>This guide gives you the exact architecture, the real prompts, the non-obvious failure modes I hit, and how you can replicate the same stack on your own machine tonight — whether for e-commerce creative research, content production, or client deliverables.</p>
+
+  <h2>1. The Stack (and the Real Cost)</h2>
+  <div class="flow">
+    <div class="step"><b>STEP 1</b>Meta Ad Library + Shopify public JSON</div>
+    <div class="step"><b>STEP 2</b>Gemini Flash Free Tier (JSON mode)</div>
+    <div class="step"><b>STEP 3</b>Kokoro v1.0 TTS (local ONNX)</div>
+    <div class="step"><b>STEP 4</b>Pillow frame compositor</div>
+    <div class="step"><b>STEP 5</b>FFmpeg encode (imageio-ffmpeg)</div>
+  </div>
+
+  <table>
+    <tr><th>Component</th><th>Tool I Used</th><th>Cost</th><th>Why</th></tr>
+    <tr><td>LLM reasoning + hooks/scripts</td><td>Gemini 3.5 Flash via AI Studio API (free tier, no billing card)</td><td>$0.00</td><td>Strong native JSON mode (`responseMimeType: "application/json"`), fast</td></tr>
+    <tr><td>Competitor evidence</td><td>Meta Ad Library US via Playwright headless Chromium</td><td>$0.00</td><td>No API key or login needed if you parse rendered page text</td></tr>
+    <tr><td>Product facts &amp; images</td><td>Public Shopify `/products.json` endpoints</td><td>$0.00</td><td>Most Shopify stores expose title, price, compare-at price, description, CDN images</td></tr>
+    <tr><td>Voiceover synthesis</td><td>Kokoro v1.0 ONNX (`kokoro-onnx`, voices `af_heart`, `af_bella`, `am_michael`)</td><td>$0.00</td><td>Runs on CPU, natural American English voices, local privacy</td></tr>
+    <tr><td>Video rendering</td><td>Pillow + FFmpeg (`imageio-ffmpeg` pip wheel)</td><td>$0.00</td><td>Piping raw RGB frames straight into FFmpeg avoids intermediate files</td></tr>
+    <tr><td>Hosting deliverables</td><td>GitHub repo + GitHub Pages</td><td>$0.00</td><td>Hosts MP4s (1.2 MB each) and PDFs for instant client viewing</td></tr>
+  </table>
+
+  <div class="links">
+    <a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio (free API key)</a>
+    <a class="btn" href="https://github.com/thewh1teagle/kokoro-onnx" target="_blank" rel="noopener">Kokoro ONNX TTS</a>
+    <a class="btn" href="https://pypi.org/project/imageio-ffmpeg/" target="_blank" rel="noopener">imageio-ffmpeg</a>
+    <a class="btn" href="https://www.facebook.com/ads/library/" target="_blank" rel="noopener">Meta Ad Library</a>
+  </div>
+
+  <h2>2. Principle #1: Never Let the LLM Invent “Market Research”</h2>
+  <p>The single biggest mistake people make when using AI for ad creative is asking the model <em>“Give me 10 viral hooks for a pet water fountain.”</em> Without grounding data, it outputs recycled fluff that sounds like every other AI-generated ad.</p>
+  <p>Instead, I fed Gemini <strong>two real sources per niche</strong>:</p>
+  <ul>
+    <li><strong>Live product truth</strong>: title, exact price, compare-at price and clean-text description pulled from the brand's public Shopify JSON (e.g. Petlibro Dockstream at $79.99, Solawave 4-in-1 Wand at $189.00).</li>
+    <li><strong>Live competitor ad evidence</strong>: 20–25 real active ads from Meta Ad Library US, with their exact start date, computed <code>days_active</code> as of today, advertiser name and verbatim ad copy.</li>
+  </ul>
+
+  <h3>The non-obvious Meta Ad Library scraping lesson</h3>
+  <p>My first scraper looked for CSS classes and anchor tags with <code>href*="ads/library/?id="</code> and found <strong>0 cards</strong> even though the page had 171,819 characters of text. Two fixes made it reliable:</p>
+  <ol>
+    <li><strong>Force locale to English.</strong> If your Windows/browser locale is French, Meta Ad Library renders <code>Library ID:</code> and <code>Started running on</code> in French! Setting Playwright context <code>locale='en-US'</code> plus an <code>Accept-Language: en-US,en;q=0.9</code> header fixed this immediately.</li>
+    <li><strong>Ignore fragile CSS selectors — split rendered innerText by semantic anchors.</strong> Every card reliably contains <code>Library ID: {digits}
+</code> and a line <code>Sponsored</code>. Splitting the raw body text on the Library ID regex, then slicing around <code>
+Sponsored
+</code>, survived layout changes and gave clean copy blocks.</li>
+    <li><strong>Filter for language and deduplicate by copy prefix.</strong> Broad keyword searches return Amazon Prime or generic dropshipping ads in other languages. I filtered by English stop-word ratio + non-ASCII ratio and deduplicated first 60 characters of ad copy.</li>
+  </ol>
+
+<pre><code># Core extraction logic that actually worked (Playwright sync API)
+parts = re.split(r'Library ID:\s*(\d+)\s*\n', body_text)
+for i in range(1, len(parts) - 1, 2):
+    lid, chunk = parts[i], parts[i + 1]
+    m = re.search(r'\nSponsored\n', chunk)
+    if not m:
+        continue
+    before, copy = chunk[:m.start()], chunk[m.end():]
+    start_m = re.search(r'Started running on ([A-Za-z0-9, ]+)', before)
+    # compute days_active relative to scrape date — longevity signal, NOT proof of ROAS</code></pre>
+
+  <h2>3. Principle #2: Constrain Gemini With a Schema + Honesty Guardrails</h2>
+  <p>I called <code>POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent</code> with <code>generationConfig: {"responseMimeType": "application/json", "temperature": 0.75}</code>.</p>
+  <p>Three prompt rules that made the output genuinely useful instead of generic AI filler:</p>
+  <div class="box">
+    <ul>
+      <li><strong>“Use ONLY real facts about the product from the provided description”</strong> — do not invent clinical percentages, fake review counts or celebrity endorsements.</li>
+      <li><strong>“Long-running ads (days_active &gt;= 30) are a signal of creative longevity, NOT proof of ROAS”</strong> — anyone who tells a client “this ad has been running 200 days so it makes millions” is guessing. Framing longevity honestly builds buyer trust.</li>
+      <li><strong>Exact structural counts:</strong> exactly 5 angles, exactly 20 hooks (under 14 words each), exactly 5 video scripts of exactly 5 beats each (3–7 words on-screen text + 8–14 spoken words per beat → natural 23–28 second ads).</li>
+    </ul>
+  </div>
+  <p><strong>Real tip:</strong> even with strict schemas, LLMs occasionally vary a key name — my third pack returned <code>emotion</code> instead of <code>core_emotion</code> and crashed my PDF builder on the final brand. Always read dictionary keys defensively: <code>a.get("core_emotion") or a.get("emotion") or ""</code>. That one-line fix saved 5 minutes of regeneration.</p>
+
+  <h2>4. Local Voiceover with Kokoro: Free, Offline and Surprisingly Good</h2>
+  <p>I did not want to pay ElevenLabs for sample concepts, so I used local <code>kokoro-onnx</code>. Two practical Windows lessons from running it today:</p>
+  <ul>
+    <li><strong>Ignore the scary TensorRT/CUDA warnings.</strong> My machine printed ONNX Runtime TensorRT DLL errors (<code>cublas64_13.dll missing</code>) and fell back cleanly to CPUExecutionProvider. Synthesis still took only a couple of seconds per line. Suppress or redirect stderr during batch runs so logs stay readable.</li>
+    <li><strong>Match beat durations to voice length, not fixed cuts.</strong> Instead of forcing 3-second cuts and speeding up speech until it sounds chipmunk-like, I synthesized each beat's voiceover separately at <code>speed=1.08</code>, added a 0.22s silence pad, measured the exact sample count of the resulting WAV array, and rendered exactly <code>len(audio)/sample_rate * 30</code> frames for that beat. Result: clean sync, zero clipped words, consistent 23–28s pacing.</li>
+    <li><strong>Vary the voice per script concept.</strong> Rotating <code>af_bella</code>, <code>am_michael</code>, <code>af_heart</code> and <code>bf_emma</code> makes the portfolio sound like six different creators rather than one robotic narrator.</li>
+  </ul>
+
+  <h3>Streaming frames into FFmpeg (no 600 temp PNGs)</h3>
+<pre><code>cmd = [FFMPEG, "-y",
+  "-f", "rawvideo", "-vcodec", "rawvideo", "-pix_fmt", "rgb24",
+  "-s", "1080x1920", "-r", "30", "-i", "-",
+  "-i", str(wav_path),
+  "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
+  "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart",
+  str(out_mp4)]
+proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, ...)
+# Per beat: crop a slowly moving 1080x1920 window from a slightly larger canvas (Ken Burns effect)
+# composite pre-rendered RGBA text overlays, write frame.convert("RGB").tobytes() to proc.stdin</code></pre>
+  <p>Pre-rendering each beat's RGBA text overlay <em>once</em> and alpha-compositing it over the moving background crop per frame made rendering 6 full HD vertical videos with voiceover take just a few minutes on CPU.</p>
+
+  <h2>5. Real Outputs You Can Inspect Right Now</h2>
+  <p>Talk is cheap — below are three of the actual 23–28 second concept videos this exact pipeline produced today from the generated scripts. Each PDF linked below is the corresponding full 7-section Creative Intelligence Pack (competitor patterns with real quotes &amp; days-active, 5 angles, 20 hooks, 5 scripts and a kill/scale test roadmap).</p>
+
+  <div class="vids">
+    <video controls playsinline preload="metadata" poster="demos/petlibro_ad_1.jpg" src="demos/petlibro_ad_1.mp4"></video>
+    <video controls playsinline preload="metadata" poster="demos/medicube_ad_1.jpg" src="demos/medicube_ad_1.mp4"></video>
+    <video controls playsinline preload="metadata" poster="demos/solawave_ad_1.jpg" src="demos/solawave_ad_1.mp4"></video>
+  </div>
+  <div class="links">
+    <a class="btn" href="demos/SignalCut_Creative_Pack_petlibro.pdf" download>PDF 1: Pet Hydration Pack</a>
+    <a class="btn" href="demos/SignalCut_Creative_Pack_medicube.pdf" download>PDF 2: K-Beauty Device Pack</a>
+    <a class="btn" href="demos/SignalCut_Creative_Pack_solawave.pdf" download>PDF 3: Red Light Therapy Pack</a>
+    <a class="btn" href="index.html" target="_blank">All 6 videos + portfolio page</a>
+  </div>
+
+  <h2>6. Bonus: Turning Scraping Scripts Into Cloud Micro-Services (Apify Actors)</h2>
+  <p>I also packaged two of the data collectors as Python cloud Actors and tested them on Apify's free $5/month compute tier:</p>
+  <ul>
+    <li><strong>Shopify Product &amp; Pricing Intelligence Scraper</strong> — input a list of store domains, returns structured prices, compare-at prices, discount %, stock availability and image URLs from public Shopify catalog endpoints (test run returned real Petlibro Dockstream variants at $79.99–$104.99).</li>
+    <li><strong>Hacker News Hiring Leads Scraper</strong> — extracts December 2026 “Ask HN: Who is hiring?” posts, parses tech stack tags (Python, Go, React, AWS...), company header and contact URLs. Useful for recruiters or B2B SaaS lead generation.</li>
+  </ul>
+  <div class="box warn">
+    <strong>Cloud debugging lesson worth knowing:</strong> my first Apify builds showed <code>status: SUCCEEDED</code> yet produced <strong>0 dataset items</strong>. Why? My custom <code>Dockerfile</code> omitted the <code>CMD</code> instruction, so the container printed environment variables and exited 0 without running <code>main.py</code>. Adding <code>CMD ["python", "/app/main.py"]</code> and <code>if __name__ == "__main__": asyncio.run(main())</code> fixed it instantly. Also: Apify's input schema validator requires a <code>description</code> on <em>every</em> field, not just the field name.
+  </div>
+
+  <h2>7. How You Can Replicate This in One Evening (Action Checklist)</h2>
+  <ol>
+    <li><strong>Get a free Gemini API key</strong> in Google AI Studio (no billing enabled). Test with a minimal <code>requests.post</code> using <code>responseMimeType: "application/json"</code>.</li>
+    <li><strong>Pick 3 niches you understand.</strong> For each, fetch <code>https://store-domain.com/products.json?limit=60</code> and pick 1 real product with price &amp; images. Never invent product claims — ground the prompt in that JSON.</li>
+    <li><strong>Collect real competitor ads</strong> from Meta Ad Library (US) via Playwright with <code>locale='en-US'</code> and text-split on <code>Library ID:</code>. Compute <code>days_active</code> accurately and state honestly that longevity ≠ guaranteed ROAS.</li>
+    <li><strong>Generate the pack</strong> using strict JSON schema instructions (5 angles, 20 hooks, 5 scripts × 5 beats) and defensive key handling.</li>
+    <li><strong>Install <code>kokoro-onnx</code>, <code>soundfile</code>, <code>pillow</code>, <code>imageio-ffmpeg</code>, <code>fpdf2</code></strong> via pip (pure Python / wheels, no admin rights or GPU needed). Download the small ONNX model + voices files.</li>
+    <li><strong>Render MP4s</strong> with per-beat audio lengths driving frame counts. Host on GitHub Pages (note: GitHub Pages on the free plan requires the repo to be <strong>public</strong> — my repo started private and Pages returned HTTP 422 until I flipped it public).</li>
+  </ol>
+
+  <h2>8. Honest Takeaways: What AI Did Well vs. Where I Had to Intervene</h2>
+  <div class="box ok">
+    <ul>
+      <li><strong>AI is exceptional at structured synthesis once fed real evidence.</strong> Going from 60 raw scraped ad texts to sharp strategic angles and shootable scripts took under a minute per niche — far better than cold prompting an LLM with zero market context.</li>
+      <li><strong>AI did NOT eliminate engineering judgment.</strong> It could not predict that French locale would hide <code>Library ID:</code>, that a missing Docker <code>CMD</code> silently produces empty SUCCEEDED runs, or that Kokoro's CUDA fallback warnings are harmless. Those came from reading real logs and testing real outputs.</li>
+      <li><strong>Spec concepts are not client testimonials.</strong> I labeled every video and PDF transparently as a spec/concept deliverable built from public data. In B2B sales, honesty about what is spec vs. paid client work is an asset, not a weakness.</li>
+    </ul>
+  </div>
+
+  <p>If you are building AI content or research workflows in the Solana ecosystem and want to adapt this evidence-first pattern (for example, turning real on-chain or governance data into structured research briefs + narrated video summaries without paying for API tokens), the same four rules apply: ground in public data, constrain the JSON schema, synthesize locally, and label spec work honestly.</p>
+
+  <footer>
+    Submitted to the Superteam Earn bounty <strong>“AI in Action: Share Your Workflows, Strategies &amp; Setups”</strong> by <a href="https://x.com/SuperteamUA" target="_blank" rel="noopener">Superteam Ukraine (@SuperteamUA)</a>.<br>
+    All code, prompts, videos and PDFs referenced in this walkthrough were genuinely executed and produced on December 27, 2026. No metrics, revenue figures or client results are fabricated.<br>
+    Links: <a href="index.html">SignalCut Live Portfolio</a> · <a href="https://github.com/974hamzaraf/signalcute" target="_blank" rel="noopener">GitHub Repository</a>
+  </footer>
+</div>
+</body>
+</html>
