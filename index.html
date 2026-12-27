@@ -3,194 +3,247 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SignalCut — Creative Intelligence Packs & 9:16 Ad Scripts in 12–24h</title>
-<meta name="description" content="Real competitor ad teardown, 5 creative angles, 20 hooks and ready-to-shoot 9:16 ad scripts built from Meta Ad Library data. Starter pack $39 in 12h, full pack $149 in 24h.">
+<title>SignalCut — Creative Angles, Hooks & 9:16 Scripts Built on Real Ad Data</title>
+<meta name="description" content="Custom Creative Intelligence Packs built from real Meta Ad Library competitor ads and your live product page. 5 angles, 20 hooks, shootable 9:16 scripts in 12–24h. Free sample PDFs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #050811; --bg2: #090f1f; --card: rgba(17, 26, 46, .72); --card-solid: #10192d;
-    --line: rgba(148, 163, 184, .14);
-    --text: #f8fafc; --muted: #94a3b8; --soft: #cbd5e1;
-    --cyan: #22d3ee; --mint: #34d399; --gold: #fde047;
-    --grad: linear-gradient(92deg, #22d3ee 0%, #34d399 50%, #818cf8 100%);
+    --paper: #F5F2EA;
+    --paper-deep: #ECE7DC;
+    --ink: #151412;
+    --ink-soft: #3D3B35;
+    --ink-muted: #67635B;
+    --rule: rgba(21, 20, 18, .18);
+    --rule-strong: rgba(21, 20, 18, .85);
+    --signal: #D9361E;
+    --signal-dark: #B82A15;
+    --dark: #141311;
+    --dark-line: rgba(245, 242, 234, .16);
+    --dark-muted: #ABA69C;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-  a { color: inherit; text-decoration: none; }
-  h1, h2, h3, h4 { font-family: 'Space Grotesk', 'Inter', sans-serif; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-
-  .aurora { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
-  .aurora::before, .aurora::after { content: ''; position: absolute; border-radius: 50%; filter: blur(120px); opacity: .22; }
-  .aurora::before { width: 720px; height: 720px; background: #0891b2; top: -220px; right: -120px; }
-  .aurora::after { width: 640px; height: 640px; background: #4f46e5; top: 240px; left: -260px; opacity: .16; }
-  .grid-overlay {
-    position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .35;
-    background-image: linear-gradient(rgba(148,163,184,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.05) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%);
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   }
+  ::selection { background: var(--signal); color: #fff; }
+  ::-webkit-scrollbar { width: 11px; }
+  ::-webkit-scrollbar-track { background: var(--paper-deep); }
+  ::-webkit-scrollbar-thumb { background: #B9B3A6; border: 2px solid var(--paper-deep); border-radius: 6px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
 
-  header { position: sticky; top: 0; z-index: 100; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); background: rgba(5, 8, 17, .78); border-bottom: 1px solid var(--line); }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
-  .logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -.03em; font-size: 22px; display: flex; align-items: center; gap: 10px; }
-  .logo-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--grad); display: grid; place-items: center; color: #04121b; font-weight: 700; font-size: 16px; box-shadow: 0 0 24px rgba(34,211,238,.4); }
-  .nav-links { display: flex; gap: 28px; font-size: 14px; color: var(--soft); font-weight: 500; }
-  .nav-links a:hover { color: var(--cyan); }
-  .nav-ctas { display: flex; align-items: center; gap: 10px; }
+  a { color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(21,20,18,.35); }
+  a:hover { text-decoration-color: currentColor; }
+  :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
+  button, input { font: inherit; caret-color: var(--signal); }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 0 32px; }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 26px; border-radius: 12px; font-weight: 600; font-size: 15px; transition: transform .2s ease, box-shadow .2s ease, background .2s, border-color .2s; cursor: pointer; white-space: nowrap; }
-  .btn:hover { transform: translateY(-2px); }
-  .btn-primary { background: linear-gradient(135deg, #22d3ee, #2dd4bf); color: #04121b; box-shadow: 0 10px 34px rgba(34, 211, 238, .3), inset 0 1px 0 rgba(255,255,255,.4); }
-  .btn-primary:hover { box-shadow: 0 14px 44px rgba(34, 211, 238, .45); }
-  .btn-ghost { border: 1px solid rgba(148,163,184,.24); color: var(--text); background: rgba(255,255,255,.03); backdrop-filter: blur(8px); }
-  .btn-ghost:hover { border-color: var(--cyan); background: rgba(34,211,238,.08); }
-  .btn-sm { padding: 10px 18px; font-size: 14px; border-radius: 10px; }
+  /* Header */
+  header { border-bottom: 1px solid var(--rule-strong); background: var(--paper); position: sticky; top: 0; z-index: 50; }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 21px; letter-spacing: -.03em; text-decoration: none; }
+  .brand svg { width: 26px; height: 26px; flex-shrink: 0; }
+  .nav-links { display: flex; gap: 28px; font-size: 14px; font-weight: 500; }
+  .nav-links a { text-decoration: none; color: var(--ink-soft); }
+  .nav-links a:hover { color: var(--signal); }
 
-  .hero { padding: 76px 0 56px; position: relative; }
-  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
-  .pill-live { display: inline-flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 999px; color: #a5f3fc; background: rgba(34,211,238,.08); border: 1px solid rgba(34,211,238,.25); }
-  .dot-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(52,211,153,.18); }
-  h1 { font-size: clamp(38px, 5.2vw, 66px); line-height: 1.03; letter-spacing: -.04em; margin: 24px 0 22px; font-weight: 700; }
-  .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .lead { font-size: 18px; color: var(--soft); max-width: 600px; margin-bottom: 32px; line-height: 1.65; }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-  .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 26px; font-size: 13px; color: var(--muted); }
-  .hero-meta span::before { content: '✓ '; color: var(--mint); font-weight: 700; }
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 14px 24px; font-size: 14.5px; font-weight: 600; line-height: 1.2;
+    border: 1.5px solid var(--ink); border-radius: 4px; text-decoration: none;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+    cursor: pointer; white-space: nowrap;
+  }
+  .btn svg { width: 16px; height: 16px; }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: var(--signal); border-color: var(--signal); color: #fff; }
+  .btn-outline { background: transparent; color: var(--ink); }
+  .btn-outline:hover { background: var(--ink); color: var(--paper); }
+  .btn-signal { background: var(--signal); border-color: var(--signal); color: #fff; }
+  .btn-signal:hover { background: var(--signal-dark); border-color: var(--signal-dark); }
+  .btn-sm { padding: 10px 16px; font-size: 13.5px; }
 
-  .phone-stage { position: relative; height: 520px; display: flex; align-items: center; justify-content: center; }
-  .phone { position: absolute; width: 218px; aspect-ratio: 9/16.6; border-radius: 30px; padding: 7px; background: linear-gradient(160deg, #26344f, #0c1424); border: 1px solid rgba(148,163,184,.35); box-shadow: 0 30px 60px rgba(0,0,0,.6), 0 0 40px rgba(34,211,238,.12); overflow: hidden; }
-  .phone-inner { position: relative; width: 100%; height: 100%; border-radius: 24px; overflow: hidden; background: #000; }
-  .phone-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .phone-notch { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 62px; height: 16px; border-radius: 10px; background: rgba(0,0,0,.85); z-index: 2; }
-  .phone-play { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); background: rgba(5,8,17,.78); backdrop-filter: blur(8px); border: 1px solid rgba(34,211,238,.45); color: #a5f3fc; font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
-  .phone.left { transform: translateX(-112px) rotate(-9deg) scale(.88); z-index: 1; opacity: .88; }
-  .phone.center { transform: translateY(-10px) scale(1.04); z-index: 3; }
-  .phone.right { transform: translateX(112px) rotate(9deg) scale(.88); z-index: 1; opacity: .88; }
-  .float-chip { position: absolute; z-index: 5; padding: 10px 14px; border-radius: 14px; background: rgba(15, 23, 42, .88); backdrop-filter: blur(12px); border: 1px solid rgba(34,211,238,.35); box-shadow: 0 16px 36px rgba(0,0,0,.45); font-size: 12px; font-weight: 600; }
-  .float-chip b { display: block; font-size: 16px; color: var(--cyan); font-family: 'Space Grotesk', sans-serif; }
-  .chip-1 { top: 24px; left: 0; }
-  .chip-2 { bottom: 22px; right: 0; }
+  /* Hero */
+  .hero { padding: 72px 0 64px; border-bottom: 1px solid var(--rule-strong); }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr .95fr; gap: 64px; align-items: start; }
+  h1 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(48px, 6vw, 80px); line-height: .98; letter-spacing: -.025em;
+    margin: 0 0 28px; text-wrap: balance;
+  }
+  h1 em { font-style: italic; color: var(--signal); }
+  .lead { font-size: 18.5px; line-height: 1.62; color: var(--ink-soft); max-width: 58ch; margin-bottom: 32px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .hero-meta { font-size: 13.5px; color: var(--ink-muted); }
 
-  .stats-bar { margin: 34px 0 0; }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; overflow: hidden; border-radius: 20px; border: 1px solid var(--line); background: var(--line); }
-  .stat { background: rgba(12, 19, 35, .88); backdrop-filter: blur(12px); padding: 26px 24px; }
-  .stat b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 32px; letter-spacing: -.03em; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 4px; }
-  .stat span { font-size: 13px; color: var(--muted); }
+  /* Specimen sheet (authored hero artifact) */
+  .specimen {
+    background: #FCFBF7; border: 1.5px solid var(--ink); padding: 28px 28px 24px;
+    box-shadow: 10px 12px 0 rgba(21, 20, 18, .08);
+    animation: sheetIn .85s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  @keyframes sheetIn {
+    from { opacity: 0; clip-path: inset(0 0 40% 0); transform: translateY(18px); }
+    to { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); }
+  }
+  .spec-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1.5px solid var(--ink); padding-bottom: 12px; margin-bottom: 8px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
+  .spec-sub { font-size: 13px; color: var(--ink-muted); margin-bottom: 14px; }
+  .spec-hooks { list-style: none; }
+  .spec-hooks li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; padding: 13px 0; border-bottom: 1px solid var(--rule); font-size: 14.5px; line-height: 1.45; font-weight: 500; }
+  .spec-idx { font-family: var(--mono); font-size: 12px; color: var(--signal); padding-top: 2px; }
+  .spec-foot { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--ink-muted); font-family: var(--mono); }
 
-  section { padding: 88px 0; position: relative; }
-  .alt-bg { background: linear-gradient(180deg, rgba(12,20,38,.55), rgba(5,8,17,0)); border-top: 1px solid rgba(148,163,184,.06); border-bottom: 1px solid rgba(148,163,184,.06); }
-  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: var(--cyan); font-weight: 700; }
-  h2 { font-size: clamp(28px, 3.8vw, 44px); letter-spacing: -.035em; line-height: 1.1; margin: 12px 0 16px; font-weight: 700; }
-  .sub { color: var(--muted); max-width: 680px; font-size: 17px; margin-bottom: 44px; }
-  .center { text-align: center; }
-  .center .sub { margin-left: auto; margin-right: auto; }
+  .strip { border-bottom: 1px solid var(--rule); padding: 18px 0; font-size: 13.5px; color: var(--ink-soft); }
+  .strip-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 28px; }
+  .strip-inner span { display: inline-flex; align-items: center; gap: 8px; }
+  .strip-inner svg { width: 15px; height: 15px; color: var(--signal); flex-shrink: 0; }
 
-  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
-  .b-card { background: var(--card); backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 22px; padding: 28px; position: relative; overflow: hidden; transition: border-color .25s, transform .25s; }
-  .b-card:hover { border-color: rgba(34,211,238,.4); transform: translateY(-3px); }
-  .b-card.s3 { grid-column: span 3; }
-  .b-card.s2 { grid-column: span 2; }
-  .b-card h3 { font-size: 20px; margin: 14px 0 8px; }
-  .b-card p { color: var(--muted); font-size: 14.5px; }
-  .icon-box { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; background: rgba(34,211,238,.1); border: 1px solid rgba(34,211,238,.25); }
-  .mini-ui { margin-top: 20px; border-radius: 12px; background: rgba(5,8,17,.65); border: 1px solid rgba(148,163,184,.12); padding: 14px; font-size: 12px; }
-  .mini-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(148,163,184,.08); color: var(--soft); gap: 8px; }
-  .mini-row:last-child { border-bottom: none; }
-  .mini-row em { font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mint); white-space: nowrap; }
-  .tag-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tag-chips span { background: rgba(129,140,248,.12); border: 1px solid rgba(129,140,248,.3); color: #c7d2fe; padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+  /* Sections */
+  section { padding: 88px 0; border-bottom: 1px solid var(--rule); }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -.02em; margin: 0 0 18px; text-wrap: balance; max-width: 20ch; }
+  h2 em { font-style: italic; color: var(--signal); }
+  .section-intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 44px; }
+  .section-intro p { max-width: 46ch; color: var(--ink-soft); font-size: 16px; margin: 0; }
 
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .step { background: rgba(12,19,35,.6); border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
-  .step-num { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #04121b; background: var(--grad); font-weight: 700; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 18px; }
-  .step h3 { font-size: 19px; margin-bottom: 8px; }
-  .step p { color: var(--muted); font-size: 14.5px; }
+  /* Hook Lab */
+  .lab-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; border-bottom: 1.5px solid var(--ink); padding-bottom: 16px; }
+  .tab-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab-btn { background: transparent; border: 1px solid var(--rule); padding: 9px 18px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--ink-soft); cursor: pointer; transition: all .15s; }
+  .tab-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .tab-btn[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .hooks-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; border-top: 1px solid var(--rule); }
+  .hooks-list li { display: grid; grid-template-columns: 32px 1fr auto; align-items: start; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+  .hook-num { font-family: var(--mono); font-size: 12px; color: var(--ink-muted); padding-top: 4px; }
+  .hook-text { font-size: 15.5px; line-height: 1.5; font-weight: 500; color: var(--ink); }
+  .copy-one { background: transparent; border: 1px solid var(--rule); border-radius: 4px; padding: 5px 10px; font-size: 12px; font-weight: 500; color: var(--ink-soft); cursor: pointer; transition: all .15s; }
+  .copy-one:hover { border-color: var(--ink); color: var(--ink); }
+  .copy-one.copied { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .lab-note { margin-top: 22px; font-size: 14px; color: var(--ink-muted); }
 
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
-  .filter-btn { background: rgba(255,255,255,.04); border: 1px solid var(--line); color: var(--soft); padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s; }
-  .filter-btn.active, .filter-btn:hover { background: rgba(34,211,238,.14); border-color: rgba(34,211,238,.5); color: var(--cyan); }
-  .vid-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .vid-card { background: var(--card-solid); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; transition: transform .25s, box-shadow .25s, border-color .25s; }
-  .vid-card:hover { transform: translateY(-5px); border-color: rgba(34,211,238,.45); box-shadow: 0 24px 50px rgba(0,0,0,.45); }
-  .vid-frame { position: relative; background: #000; aspect-ratio: 9/15; max-height: 480px; overflow: hidden; }
-  .vid-card video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .vid-meta { padding: 18px 20px 20px; }
-  .tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--gold); text-transform: uppercase; letter-spacing: .08em; }
-  .vid-meta h4 { font-size: 17px; margin: 6px 0 4px; }
-  .vid-meta p { font-size: 13px; color: var(--muted); }
+  /* Evidence table */
+  .evidence-wrap { overflow-x: auto; border: 1.5px solid var(--ink); background: #FCFBF7; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  thead th { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; font-weight: 500; color: var(--ink-soft); background: var(--paper-deep); padding: 14px 18px; border-bottom: 1.5px solid var(--ink); white-space: nowrap; }
+  tbody td { padding: 16px 18px; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: 14px; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: rgba(21,20,18,.025); }
+  .td-adv { width: 210px; }
+  .td-adv strong { display: block; font-weight: 600; font-size: 14px; }
+  .td-niche { display: block; font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+  .td-copy { color: var(--ink-soft); line-height: 1.5; }
+  .td-mono { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink-soft); width: 130px; }
+  .td-right { text-align: right; font-weight: 500; color: var(--ink); }
 
-  .pdf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .pdf-card { background: var(--card-solid); border: 1px solid var(--line); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; transition: transform .25s, border-color .25s; }
-  .pdf-card:hover { transform: translateY(-4px); border-color: rgba(34,211,238,.4); }
-  .doc-mock { background: #fff; color: #0c182e; border-radius: 12px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 14px 30px rgba(0,0,0,.35); font-family: 'Inter', sans-serif; }
-  .doc-band { background: #0c182e; color: #fff; padding: 14px 16px; }
-  .doc-band small { color: #2dd4bf; font-weight: 700; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
-  .doc-band h4 { font-size: 14px; line-height: 1.25; margin-top: 4px; font-family: 'Space Grotesk', sans-serif; }
-  .doc-body { padding: 12px 16px 14px; font-size: 10.5px; color: #334155; }
-  .doc-line { height: 5px; border-radius: 3px; background: #e2e8f0; margin: 6px 0; }
-  .doc-line.short { width: 65%; }
-  .doc-line.cyan { background: rgba(14,165,195,.35); width: 85%; }
-  .muted { color: var(--muted); font-size: 14px; margin-top: 8px; }
-  blockquote { margin: 14px 0 18px; padding: 11px 14px; border-left: 3px solid var(--cyan); background: rgba(34,211,238,.06); border-radius: 0 10px 10px 0; font-size: 13.5px; font-weight: 500; color: #e2f5fa; }
-  .pdf-card ul { list-style: none; margin: 0 0 24px; font-size: 13.5px; color: var(--soft); flex: 1; }
-  .pdf-card li { padding: 5px 0 5px 22px; position: relative; }
-  .pdf-card li::before { content: '✓'; position: absolute; left: 0; color: var(--cyan); font-weight: 700; }
+  /* Deliverables ledger (no icon-card grid) */
+  .ledger { border-top: 1.5px solid var(--ink); }
+  .ledger-row { display: grid; grid-template-columns: 1fr 1.35fr; gap: 40px; padding: 30px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .ledger-row h3 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.1; letter-spacing: -.015em; }
+  .ledger-row p { color: var(--ink-soft); font-size: 15.5px; max-width: 62ch; }
+  .ledger-row .detail-line { margin-top: 10px; font-size: 13px; color: var(--ink-muted); font-family: var(--mono); }
 
-  .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
-  .price-card { background: rgba(13, 21, 39, .88); backdrop-filter: blur(16px); border: 1px solid var(--line); border-radius: 24px; padding: 34px 30px; position: relative; display: flex; flex-direction: column; transition: transform .25s; }
-  .price-card:hover { transform: translateY(-4px); }
-  .price-card.featured { border: 1.5px solid transparent; background: linear-gradient(rgba(14,24,44,.96), rgba(12,24,40,.96)) padding-box, var(--grad) border-box; box-shadow: 0 20px 60px rgba(34,211,238,.16); transform: translateY(-8px); }
-  .price-card.featured:hover { transform: translateY(-12px); }
-  .pop-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--grad); color: #04121b; font-size: 11px; font-weight: 800; letter-spacing: .08em; padding: 5px 14px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; }
-  .price { font-family: 'Space Grotesk', sans-serif; font-size: 54px; font-weight: 700; letter-spacing: -.04em; margin: 14px 0 4px; }
-  .price s { font-size: 22px; color: var(--muted); font-weight: 500; margin-left: 8px; }
-  .price-card ul { list-style: none; margin: 24px 0 30px; color: #dbe7f3; font-size: 14.5px; flex: 1; }
-  .price-card li { padding: 9px 0 9px 24px; position: relative; border-bottom: 1px solid rgba(148,163,184,.07); }
-  .price-card li::before { content: '✓'; position: absolute; left: 0; color: var(--mint); font-weight: 700; }
-  .guarantee { margin-top: 28px; padding: 22px 26px; border-radius: 18px; background: rgba(52,211,153,.06); border: 1px solid rgba(52,211,153,.25); color: var(--soft); font-size: 14.5px; display: flex; gap: 16px; align-items: flex-start; }
-  .guarantee b { color: var(--mint); }
+  /* Dark video showcase */
+  .dark-band { background: var(--dark); color: var(--paper); border-bottom: 1px solid var(--dark); }
+  .dark-band h2 { color: var(--paper); }
+  .dark-band h2 em { color: #FF6B52; }
+  .dark-band .section-intro p { color: var(--dark-muted); }
+  .dark-tabs .tab-btn { border-color: var(--dark-line); color: #D6D1C7; }
+  .dark-tabs .tab-btn:hover { border-color: var(--paper); color: var(--paper); }
+  .dark-tabs .tab-btn[aria-selected="true"] { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+  .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 36px; }
+  .video-item { margin: 0; }
+  .video-frame { background: #000; border: 1px solid var(--dark-line); border-radius: 6px; overflow: hidden; aspect-ratio: 9/16; }
+  .video-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .video-cap { margin-top: 14px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .video-cap h3 { font-size: 15px; font-weight: 600; color: var(--paper); }
+  .video-cap span { font-family: var(--mono); font-size: 11.5px; color: var(--dark-muted); white-space: nowrap; }
+  .video-sub { font-size: 13px; color: var(--dark-muted); margin-top: 4px; }
 
-  .aff-banner { border-radius: 24px; padding: 40px; position: relative; overflow: hidden; background: linear-gradient(120deg, rgba(34,211,238,.12), rgba(129,140,248,.1)), rgba(12,19,35,.9); border: 1px solid rgba(34,211,238,.28); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
-  .faq-list { max-width: 820px; margin: 0 auto; }
-  details { background: rgba(14,22,40,.8); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 12px; padding: 20px 24px; transition: border-color .2s; }
-  details[open] { border-color: rgba(34,211,238,.35); }
-  summary { cursor: pointer; font-weight: 600; font-size: 16px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  /* Free PDFs editorial rows */
+  .pdf-rows { border-top: 1.5px solid var(--ink); }
+  .pdf-row { display: grid; grid-template-columns: 1.1fr 1.4fr auto; gap: 32px; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--rule); }
+  .pdf-row h3 { font-family: var(--serif); font-size: 30px; font-weight: 400; line-height: 1.1; margin-bottom: 6px; }
+  .pdf-row .pdf-meta { font-size: 13px; color: var(--ink-muted); font-family: var(--mono); }
+  .pdf-row blockquote { font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.28; color: var(--ink); }
+
+  /* Pricing */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--ink); background: #FCFBF7; }
+  .plan { padding: 36px 32px; border-right: 1.5px solid var(--ink); display: flex; flex-direction: column; position: relative; }
+  .plan:last-child { border-right: none; }
+  .plan.featured { background: var(--dark); color: var(--paper); }
+  .plan-tag { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); margin-bottom: 14px; }
+  .plan.featured .plan-tag { color: #FF8A75; }
+  .plan-price { font-family: var(--serif); font-size: 72px; line-height: 1; letter-spacing: -.03em; margin-bottom: 8px; }
+  .plan-price s { font-family: var(--sans); font-size: 20px; color: var(--ink-muted); font-weight: 400; margin-left: 8px; letter-spacing: 0; }
+  .plan-sla { font-size: 14px; font-weight: 600; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--rule); color: var(--ink-soft); }
+  .plan.featured .plan-sla { border-bottom-color: var(--dark-line); color: #D6D1C7; }
+  .plan ul { list-style: none; flex: 1; margin-bottom: 30px; }
+  .plan li { padding: 9px 0 9px 24px; position: relative; font-size: 14.5px; color: var(--ink-soft); }
+  .plan.featured li { color: #E4DFD5; }
+  .plan li svg { position: absolute; left: 0; top: 13px; width: 14px; height: 14px; color: var(--signal); }
+  .plan.featured li svg { color: #FF6B52; }
+  .plan.featured .btn-primary { background: var(--signal); border-color: var(--signal); color: #fff; }
+  .plan.featured .btn-primary:hover { background: #F04428; border-color: #F04428; }
+
+  .order-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--rule); }
+  .order-step h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+  .order-step h3 span { font-family: var(--mono); font-size: 12px; background: var(--ink); color: var(--paper); width: 22px; height: 22px; display: inline-grid; place-items: center; border-radius: 50%; }
+  .order-step p { font-size: 14.5px; color: var(--ink-soft); }
+
+  .honest-note { margin-top: 32px; padding: 22px 26px; background: var(--paper-deep); border: 1px solid var(--rule); font-size: 14.5px; color: var(--ink-soft); line-height: 1.6; }
+  .honest-note strong { color: var(--ink); }
+
+  /* FAQ */
+  .faq-wrap { max-width: 880px; }
+  details { border-bottom: 1px solid var(--rule); }
+  details:first-child { border-top: 1.5px solid var(--ink); }
+  summary { list-style: none; cursor: pointer; padding: 22px 0; font-size: 17px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: '+'; color: var(--cyan); font-size: 22px; font-weight: 400; }
-  details[open] summary::after { content: '–'; }
-  details p { margin-top: 14px; color: var(--muted); font-size: 14.5px; }
+  summary svg { width: 18px; height: 18px; flex-shrink: 0; transition: transform .2s; }
+  details[open] summary svg { transform: rotate(45deg); }
+  details p { padding: 0 40px 24px 0; color: var(--ink-soft); font-size: 15.5px; max-width: 70ch; }
 
-  .final-cta { text-align: center; padding: 56px 32px; border-radius: 28px; background: radial-gradient(ellipse at 50% 0%, rgba(34,211,238,.18), transparent 70%), var(--card-solid); border: 1px solid rgba(34,211,238,.3); }
-  footer { border-top: 1px solid var(--line); padding: 40px 0 96px; color: var(--muted); font-size: 13px; }
-  footer a { color: var(--soft); }
-  footer a:hover { color: var(--cyan); }
+  /* Final CTA */
+  .closing { background: var(--paper-deep); }
+  .closing-inner { display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap; }
+  .closing h2 { margin-bottom: 12px; }
+  .closing p { color: var(--ink-soft); max-width: 54ch; }
 
-  .mobile-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 90; background: rgba(5,8,17,.92); backdrop-filter: blur(14px); border-top: 1px solid var(--line); padding: 12px 16px; gap: 10px; }
-  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+  footer { background: var(--dark); color: var(--dark-muted); padding: 44px 0 56px; font-size: 13px; line-height: 1.65; }
+  footer a { color: var(--paper); text-decoration-color: rgba(245,242,234,.35); }
+  footer .foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid var(--dark-line); color: var(--paper); font-weight: 600; font-size: 15px; }
+  footer .foot-links { display: flex; flex-wrap: wrap; gap: 24px; font-weight: 400; font-size: 13.5px; }
 
-  @media (max-width: 980px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .phone-stage { height: 440px; max-width: 440px; margin: 0 auto; width: 100%; }
-    .bento, .steps, .pdf-grid, .pricing, .vid-grid { grid-template-columns: 1fr; }
-    .b-card.s3, .b-card.s2 { grid-column: span 1; }
-    .price-card.featured { transform: none; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .nav-links, .nav-ctas .btn-ghost { display: none; }
-    .mobile-bar { display: flex; }
-    .mobile-bar .btn { flex: 1; padding: 12px 10px; font-size: 13px; }
-    .vid-frame { max-height: 540px; aspect-ratio: 9/16; }
+  @media (max-width: 960px) {
+    .wrap { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 44px 0 44px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .section-intro { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 32px; }
+    section { padding: 60px 0; }
+    .hooks-list { grid-template-columns: 1fr; }
+    .ledger-row { grid-template-columns: 1fr; gap: 12px; padding: 24px 0; }
+    .video-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+    .pdf-row { grid-template-columns: 1fr; gap: 14px; padding: 24px 0; }
+    .pdf-row .btn { justify-self: start; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .plan { border-right: none; border-bottom: 1.5px solid var(--ink); padding: 30px 24px; }
+    .plan:last-child { border-bottom: none; }
+    .order-steps { grid-template-columns: 1fr; gap: 22px; }
+    .td-copy { min-width: 260px; }
+    .specimen { padding: 22px 20px; box-shadow: 6px 8px 0 rgba(21, 20, 18, .08); }
   }
 </style>
-<meta property="og:type" content="product.group">
-<meta property="og:title" content="SignalCut — Creative Intelligence Packs for DTC Brands & Ad Agencies">
-<meta property="og:description" content="Real Meta Ad Library competitor teardown, 5 angles, 20 hooks and shootable 9:16 scripts in 12–24h. Watch 6 spec ad videos and download 3 free PDF packs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SignalCut — Creative Intelligence Packs Built on Real Ad Data">
+<meta property="og:description" content="5 angles, 20 hooks and shootable 9:16 scripts from real Meta Ad Library competitor research. Download 3 full sample packs free.">
 <meta property="og:image" content="https://974hamzaraf.github.io/signalcute/demos/petlibro_ad_1.jpg">
 <meta property="og:url" content="https://974hamzaraf.github.io/signalcute/">
 <meta name="twitter:card" content="summary_large_image">
@@ -203,342 +256,515 @@
 </script>
 </head>
 <body>
-<div class="aurora"></div>
-<div class="grid-overlay"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+</svg>
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#top"><span class="logo-mark">S</span>SignalCut</a>
-    <nav class="nav-links">
-      <a href="#what">What's inside</a>
-      <a href="#samples">Live Ad Samples</a>
-      <a href="#pdfs">Free PDFs</a>
+    <a class="brand" href="#top" aria-label="SignalCut home">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="5" fill="#151412"/><path d="M8 9h12M8 14h8M8 19h12" stroke="#F5F2EA" stroke-width="2.4" stroke-linecap="round"/><path d="M21 5L7 23" stroke="#D9361E" stroke-width="2.6" stroke-linecap="round"/></svg>
+      SignalCut
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#hooks">Free hooks</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#samples">Video samples</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <div class="nav-ctas">
-      <a class="btn btn-ghost btn-sm" href="https://whop.com/signalcut-162e/">Whop Store</a>
-      <a class="btn btn-primary btn-sm" href="#pricing">Get your pack →</a>
-    </div>
+    <a class="btn btn-primary btn-sm" href="https://whop.com/checkout/ch_SRS4BKKRlHNZuIr/">Order from $39 <svg><use href="#i-arrow"/></svg></a>
   </div>
 </header>
 
 <div class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="pill-live"><span class="dot-pulse"></span>Real Meta Ad Library research · 12–24h delivery</span>
-      <h1>Stop guessing ad angles.<br><span class="grad">Launch hooks backed by real data.</span></h1>
-      <p class="lead">We analyze active competitor ads and your live product page to deliver a custom Creative Intelligence Pack: 5 sharp angles, 20 scroll-stopping hooks, and ready-to-shoot 9:16 video scripts.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="https://whop.com/checkout/ch_SRS4BKKRlHNZuIr/">Try a pack for $39 →</a>
-        <a class="btn btn-ghost" href="#samples">Watch 6 sample ads</a>
+      <h1>Creative angles from <em>real ads</em> running in your market.</h1>
+      <p class="lead">Send us one product URL. Within 12 to 24 hours, you receive a custom Creative Intelligence Pack: real competitor ad teardown, 5 strategic angles, 20 hooks and ready-to-shoot 9:16 video scripts — grounded in facts, never invented ROAS promises.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://whop.com/checkout/ch_SRS4BKKRlHNZuIr/">Get a pack — from $39 <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-outline" href="#pdfs">Read 3 full PDFs free</a>
       </div>
-      <div class="hero-meta">
-        <span>Full pack $149 in 24h</span>
-        <span>White-label for agencies</span>
-        <span>Card or USDT accepted</span>
-      </div>
+      <p class="hero-meta">Secure checkout on Whop · Credit card accepted · USDT/USDC on request</p>
     </div>
-    <div class="phone-stage" aria-label="Sample rendered 9:16 video concepts">
-      <div class="float-chip chip-1"><b>20</b>hooks per pack</div>
-      <div class="float-chip chip-2"><b>12h–24h</b>turnaround</div>
-      <div class="phone left">
-        <div class="phone-inner">
-          <div class="phone-notch"></div>
-          <img src="demos/medicube_ad_1.jpg" alt="Medicube sample ad frame">
-          <span class="phone-play">▶ Spec Ad · K-Beauty</span>
-        </div>
-      </div>
-      <div class="phone center">
-        <div class="phone-inner">
-          <div class="phone-notch"></div>
-          <img src="demos/petlibro_ad_1.jpg" alt="Petlibro sample ad frame">
-          <span class="phone-play">▶ Spec Ad · Pet Tech</span>
-        </div>
-      </div>
-      <div class="phone right">
-        <div class="phone-inner">
-          <div class="phone-notch"></div>
-          <img src="demos/solawave_ad_1.jpg" alt="Solawave sample ad frame">
-          <span class="phone-play">▶ Spec Ad · Beauty Tech</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="wrap stats-bar">
-    <div class="stats">
-      <div class="stat"><b>60+</b><span>Real US Meta ads analyzed in our 3 sample packs</span></div>
-      <div class="stat"><b>20 + 5</b><span>Hooks + strategic angles in every pack</span></div>
-      <div class="stat"><b>25%</b><span>Affiliate commission on every referral</span></div>
-      <div class="stat"><b>$0</b><span>Free PDF samples — inspect before you buy</span></div>
+    <div class="specimen" aria-label="Excerpt from a real sample pack">
+      <div class="spec-head"><span>Specimen — Petlibro Dockstream</span><span>Page 04 / Hooks</span></div>
+      <p class="spec-sub">Three hooks taken verbatim from our free Pet Hydration sample pack.</p>
+      <ul class="spec-hooks"><li><span class="spec-idx">01</span><span>My vet asked for my cat&#x27;s water intake, and I showed him this app.</span></li><li><span class="spec-idx">02</span><span>Is your cat actually drinking enough water, or just playing with it?</span></li><li><span class="spec-idx">03</span><span>Why switching to a cordless water fountain changed my cat’s daily routine.</span></li></ul>
+      <div class="spec-foot"><span>5 angles · 20 hooks · 5 scripts</span><a href="demos/SignalCut_Creative_Pack_petlibro.pdf" download>Download PDF ↓</a></div>
     </div>
   </div>
 </div>
 
-<section id="what">
-  <div class="wrap">
-    <div class="center">
-      <span class="eyebrow">The deliverable</span>
-      <h2>Built on real ad data.<br>Not recycled AI prompts.</h2>
-      <p class="sub">Generic AI tools invent generic hooks. Every SignalCut pack starts from live competitor ads (with start dates and days-active evidence) and the verified specs on your product page.</p>
-    </div>
-    <div class="bento">
-      <div class="b-card s3 reveal">
-        <div class="icon-box">📡</div>
-        <h3>Competitor Ad Teardown</h3>
-        <p>We pull real active ads from your niche in Meta Ad Library and measure how long creatives stay live — a real longevity signal, never fake ROAS claims.</p>
-        <div class="mini-ui">
-          <div class="mini-row"><span>Hook angle: social proof &amp; health data</span><em>Market evidence</em></div>
-          <div class="mini-row"><span>Hook angle: cordless placement</span><em>Market evidence</em></div>
-          <div class="mini-row"><span>Hook angle: refilling pain point</span><em>Market evidence</em></div>
-        </div>
-      </div>
-      <div class="b-card s3 reveal">
-        <div class="icon-box">🎯</div>
-        <h3>5 Strategic Angles + 20-Hook Bank</h3>
-        <p>Each angle maps a target persona, core emotion, objection to overcome, and a punchy opening line — ready for creators, founders or editors.</p>
-        <div class="mini-ui tag-chips">
-          <span>Problem-aware skeptic</span><span>Time-poor parent</span><span>Ingredient maximalist</span><span>Budget-replacer</span><span>Comparison switcher</span>
-        </div>
-      </div>
-      <div class="b-card s2 reveal">
-        <div class="icon-box">🎬</div>
-        <h3>Beat-by-Beat 9:16 Scripts</h3>
-        <p>Exact on-screen text, spoken voiceover, visual direction and CTA timed for 23–28s vertical videos. Hand straight to an editor or creator.</p>
-      </div>
-      <div class="b-card s2 reveal">
-        <div class="icon-box">🧪</div>
-        <h3>Kill &amp; Scale Roadmap</h3>
-        <p>A clear A/B testing plan with metrics and kill criteria so you know which hooks to cut and which to put budget behind.</p>
-      </div>
-      <div class="b-card s2 reveal">
-        <div class="icon-box">🏷️</div>
-        <h3>Agency White-Label</h3>
-        <p>Order batches under your own agency brand. Use them to retain clients or fulfill creative strategy packages.</p>
-      </div>
-    </div>
+<div class="strip">
+  <div class="wrap strip-inner">
+    <span><svg><use href="#i-check"/></svg>Sources: Meta Ad Library + your live store page</span>
+    <span><svg><use href="#i-check"/></svg>12h Starter · 24h Full Pack · 48h Agency Batch</span>
+    <span><svg><use href="#i-check"/></svg>White-label ready for ad agencies</span>
+    <span><svg><use href="#i-check"/></svg>25% affiliate commission program</span>
+  </div>
+</div>
 
-    <div style="margin-top:56px;" class="steps">
-      <div class="step reveal"><div class="step-num">1</div><h3>Drop your product URL</h3><p>Checkout takes 1 minute via Whop. Paste your product link directly in the checkout field.</p></div>
-      <div class="step reveal"><div class="step-num">2</div><h3>We research &amp; write</h3><p>We scrape live ads and product facts, then build your angles, hooks and scripts with structured creative strategy.</p></div>
-      <div class="step reveal"><div class="step-num">3</div><h3>Get your PDF in 12–24h</h3><p>Delivered straight to your inbox, organized for immediate shooting and testing.</p></div>
+
+<section id="hook-generator" style="background: var(--paper-deep); padding: 72px 0;">
+  <div class="wrap">
+    <div class="section-intro" style="margin-bottom: 28px;">
+      <h2>Paste your product link.<br><em>Get angles in 5 seconds.</em></h2>
+      <p>Free instant angle preview powered by your live product page. No email, no signup. Want the full competitor ad teardown, 20 hooks and 5 scripts on your URL? Upgrade in one click below.</p>
+    </div>
+    <form id="urlForm" style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+      <input id="urlInput" type="url" required placeholder="https://yourbrand.com/products/your-best-product" style="flex:1; min-width:280px; padding:16px 20px; font-size:16px; border:1.5px solid #151412; border-radius:4px; background:#FCFBF7; color:#151412;">
+      <button type="submit" class="btn btn-signal" id="urlBtn">Generate free angles</button>
+    </form>
+    <p id="urlStatus" style="font-size:13.5px; color:#67635B; margin-bottom:20px;">Works best with Shopify product links. Your URL stays in your browser — nothing is stored.</p>
+    <div id="urlResults" style="display:none; background:#FCFBF7; border:1.5px solid #151412; padding:28px; border-radius:6px;">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; border-bottom:1px solid rgba(21,20,18,.15); padding-bottom:14px; margin-bottom:18px;">
+        <strong id="resTitle" style="font-size:17px;"></strong>
+        <span id="resMeta" style="font-family:var(--mono); font-size:13px; color:#67635B;"></span>
+      </div>
+      <ol id="resHooks" style="margin:0; padding-left:24px; line-height:1.6;"></ol>
+      <div style="margin-top:24px; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+        <a class="btn btn-primary" href="https://whop.com/checkout/ch_SRS4BKKRlHNZuIr/">Get 20 hooks + competitor ads — $39</a>
+        <button type="button" class="btn btn-outline" id="copyUrlHooks">Copy these 6 hooks</button>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="samples" class="alt-bg">
+<script>
+(function(){
+  const form = document.getElementById('urlForm');
+  if (!form) return;
+  let lastGenerated = [];
+  function cleanTitle(t) {
+    return (t || '').replace(/\s*[-|–—]\s*.*$/, '').trim().replace(/\s+/g, ' ');
+  }
+  function buildHooks(title, price, vendor, desc) {
+    const short = cleanTitle(title) || 'this';
+    const hasFree = /free shipping/i.test(desc);
+    const priceNum = parseFloat(price || '0');
+    const priceHook = priceNum > 0 ? `At $${priceNum}, it's built to pay for itself in skipped replacements.` : `A smarter everyday upgrade, built to last.`;
+    return [
+      `Stop overpaying for the old version of ${short.toLowerCase().includes('the ') ? short : 'a ' + short} — watch what this actually does.`,
+      `3 things nobody tells you before buying ${short}.`,
+      `I tested ${short} for 7 days — here is the part that surprised me.`,
+      `If you use ${short} every day, stop doing this one thing wrong.`,
+      `${short}: the 5-second test that shows if it's really worth it.`,
+      `Why people keep switching to ${short} instead of the big-name alternative.`,
+      priceHook + ` Meet ${short}.`,
+      `Before you buy ${short}, compare this one detail side by side.`
+    ];
+  }
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const raw = document.getElementById('urlInput').value.trim();
+    const status = document.getElementById('urlStatus');
+    const btn = document.getElementById('urlBtn');
+    btn.disabled = true; btn.textContent = 'Reading product page...';
+    let title = '', price = '', vendor = '', desc = '';
+    try {
+      const u = new URL(raw);
+      let m = u.pathname.match(/^(\/products\/[^\/]+)/);
+      if (m) {
+        status.textContent = 'Fetching live product data from store...';
+        const r = await fetch(u.origin + m[1] + '.json');
+        if (r.ok) {
+          const j = await r.json();
+          if (j.product) {
+            title = j.product.title || '';
+            vendor = j.product.vendor || '';
+            desc = (j.product.body_html || '').replace(/<[^>]+>/g, ' ');
+            if (j.product.variants && j.product.variants[0]) price = j.product.variants[0].price;
+          }
+        }
+      }
+      if (!title) {
+        title = u.pathname.split('/').filter(Boolean).pop()?.replace(/-/g, ' ') || u.hostname.replace('www.', '');
+        title = title.replace(/\b\w/g, c => c.toUpperCase());
+      }
+      status.textContent = 'Done — preview angles built from the product title & page signals. Our $39+ packs go far deeper (Meta Ad Library competitor scrape + 5 scripts).';
+      const hooks = buildHooks(title, price, vendor, desc);
+      lastGenerated = hooks.slice(0, 6);
+      document.getElementById('resTitle').textContent = title + (vendor ? ' · ' + vendor : '');
+      document.getElementById('resMeta').textContent = price ? ('$' + price) : 'LIVE PRODUCT URL';
+      const ol = document.getElementById('resHooks');
+      ol.innerHTML = '';
+      hooks.slice(0, 6).forEach(h => {
+        const li = document.createElement('li');
+        li.style.padding = '8px 0';
+        li.textContent = h;
+        ol.appendChild(li);
+      });
+      document.getElementById('urlResults').style.display = 'block';
+    } catch (err) {
+      status.textContent = 'Could not read that URL automatically — try a direct Shopify /products/... link, or order a custom pack and we handle any site.';
+    } finally {
+      btn.disabled = false; btn.textContent = 'Generate free angles';
+    }
+  });
+  document.getElementById('copyUrlHooks').addEventListener('click', async function() {
+    try { await navigator.clipboard.writeText(lastGenerated.join('\n')); this.textContent = 'Copied!'; setTimeout(() => this.textContent = 'Copy these 6 hooks', 1800); } catch(e) {}
+  });
+})();
+</script>
+
+<section id="hooks">
   <div class="wrap">
-    <span class="eyebrow">Proof, not promises</span>
-    <h2>6 rendered concept video ads — watch them now.</h2>
-    <p class="sub">We ran our own research packs into rendered 9:16 concept videos with AI voiceover. Transparent spec concepts from public data — never fake client case studies.</p>
-
-    <div class="filter-bar">
-      <button class="filter-btn active" data-filter="all">All 6 videos</button>
-      <button class="filter-btn" data-filter="petlibro">Petlibro · Pet Hydration</button>
-      <button class="filter-btn" data-filter="medicube">Medicube · K-Beauty</button>
-      <button class="filter-btn" data-filter="solawave">Solawave · Red Light</button>
+    <div class="section-intro">
+      <h2>Take ten of our hooks. <em>Right now.</em></h2>
+      <p>These are verbatim lines from the sample packs linked below. Switch niche, copy what fits your own product research, or order a pack built specifically for your URL.</p>
     </div>
+    <div class="lab-bar">
+      <div class="tab-group" role="tablist" aria-label="Choose hook niche" id="hookTabs">
+        <button class="tab-btn" role="tab" aria-selected="true" data-niche="petlibro">Pet Hydration (Petlibro)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-niche="medicube">K-Beauty Device (Medicube)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-niche="solawave">Red Light Therapy (Solawave)</button>
+      </div>
+      <button class="btn btn-outline btn-sm" id="copyAllBtn" type="button"><svg><use href="#i-copy"/></svg><span>Copy all 10 hooks</span></button>
+    </div>
+    <ol class="hooks-list" id="hooksList"></ol>
+    <p class="lab-note">Spec hooks written for these sample products. Always adapt claims to your own verified product specs before running paid traffic.</p>
+  </div>
+</section>
 
-    <div class="vid-grid">
-      <div class="vid-card" data-cat="petlibro">
-        <div class="vid-frame"><video controls playsinline preload="none" poster="demos/petlibro_ad_1.jpg" src="demos/petlibro_ad_1.mp4"></video></div>
-        <div class="vid-meta"><span class="tag">Petlibro · $79.99</span><h4>The Vet Visit Proof</h4><p>Angle: Vet-Ready Hydration Data</p></div>
-      </div>
-      <div class="vid-card" data-cat="petlibro">
-        <div class="vid-frame"><video controls playsinline preload="none" poster="demos/petlibro_ad_2.jpg" src="demos/petlibro_ad_2.mp4"></video></div>
-        <div class="vid-meta"><span class="tag">Petlibro · $79.99</span><h4>No Cords, No Stress</h4><p>Angle: Cordless Placement Freedom</p></div>
-      </div>
-      <div class="vid-card" data-cat="medicube">
-        <div class="vid-frame"><video controls playsinline preload="none" poster="demos/medicube_ad_1.jpg" src="demos/medicube_ad_1.mp4"></video></div>
-        <div class="vid-meta"><span class="tag">Medicube · K-Beauty</span><h4>Serum Absorption Test</h4><p>Angle: Glass Skin Serum Optimization</p></div>
-      </div>
-      <div class="vid-card" data-cat="medicube">
-        <div class="vid-frame"><video controls playsinline preload="none" poster="demos/medicube_ad_2.jpg" src="demos/medicube_ad_2.mp4"></video></div>
-        <div class="vid-meta"><span class="tag">Medicube · K-Beauty</span><h4>Derm Budget Hack</h4><p>Angle: Derm-Visit Replacement</p></div>
-      </div>
-      <div class="vid-card" data-cat="solawave">
-        <div class="vid-frame"><video controls playsinline preload="none" poster="demos/solawave_ad_1.jpg" src="demos/solawave_ad_1.mp4"></video></div>
-        <div class="vid-meta"><span class="tag">Solawave · $189</span><h4>The 3-Minute Mask Alternative</h4><p>Angle: Convenience vs Bulky Masks</p></div>
-      </div>
-      <div class="vid-card" data-cat="solawave">
-        <div class="vid-frame"><video controls playsinline preload="none" poster="demos/solawave_ad_2.jpg" src="demos/solawave_ad_2.mp4"></video></div>
-        <div class="vid-meta"><span class="tag">Solawave · $189</span><h4>HSA/FSA Skincare Hack</h4><p>Angle: HSA/FSA Tax-Free Skincare</p></div>
-      </div>
+<section id="evidence">
+  <div class="wrap">
+    <div class="section-intro">
+      <h2>Real ads. Real start dates. <em>Zero guesswork.</em></h2>
+      <p>A sample of the active competitor ads scraped from Meta Ad Library (US) for our three sample packs. Days live measures creative longevity — we never pass it off as guaranteed ROAS.</p>
+    </div>
+    <div class="evidence-wrap">
+      <table>
+        <thead><tr><th>Advertiser</th><th>Observed ad copy excerpt</th><th>Started running</th><th style="text-align:right">Time live</th></tr></thead>
+        <tbody>
+        <tr data-cat="petlibro">
+          <td class="td-adv"><strong>Try Pure</strong><span class="td-niche">Petlibro niche</span></td>
+          <td class="td-copy">“We made a pet fountain that dumps out dirty water instead of recycling it 💧 And honestly, it sounds too simple until you see what&#x27;s happening with cats across the co…”</td>
+          <td class="td-mono">May 29, 2026</td>
+          <td class="td-mono td-right">212 days</td>
+        </tr>
+        <tr data-cat="petlibro">
+          <td class="td-adv"><strong>Tyrion Pets</strong><span class="td-niche">Petlibro niche</span></td>
+          <td class="td-copy">“Your pet&#x27;s happiness starts here. Explore the full TyrionPets collection—packed with trusted brands, must-have essentials, and exclusive deals. Flip through, fall in…”</td>
+          <td class="td-mono">Jun 28, 2026</td>
+          <td class="td-mono td-right">182 days</td>
+        </tr>
+        <tr data-cat="petlibro">
+          <td class="td-adv"><strong>Rhykin Pet Co</strong><span class="td-niche">Petlibro niche</span></td>
+          <td class="td-copy">“Did you know that over 80% of dogs struggle with severe dehydration? A veterinary study found that the reason for this is largely caused by stagnant water in regular…”</td>
+          <td class="td-mono">Oct 4, 2026</td>
+          <td class="td-mono td-right">84 days</td>
+        </tr>
+        <tr data-cat="medicube">
+          <td class="td-adv"><strong>Lisa Schultz</strong><span class="td-niche">Medicube niche</span></td>
+          <td class="td-copy">“Your skin stopped making NAD+ in your mid-20s. That&#x27;s not aging, that&#x27;s a deficiency. And it&#x27;s the exact reason your face is losing structure, firmness, and that eff…”</td>
+          <td class="td-mono">Sep 21, 2026</td>
+          <td class="td-mono td-right">97 days</td>
+        </tr>
+        <tr data-cat="medicube">
+          <td class="td-adv"><strong>Ugc with Medicube</strong><span class="td-niche">Medicube niche</span></td>
+          <td class="td-copy">“The NEW Medicube Booster Pro X2 just changed my skincare routine 👀✨ Two modes in one routine + a brand-new Mask Mode? I’m obsessed already 🤍 That post-mask glow thou…”</td>
+          <td class="td-mono">Sep 22, 2026</td>
+          <td class="td-mono td-right">96 days</td>
+        </tr>
+        <tr data-cat="medicube">
+          <td class="td-adv"><strong>Blue Suarez with Medicube</strong><span class="td-niche">Medicube niche</span></td>
+          <td class="td-copy">“Different areas of my face need different types of care, so I’m mapping out my routine with the medicube Booster Pro X2 @medicube_global_official #medicube #medicube…”</td>
+          <td class="td-mono">Nov 22, 2026</td>
+          <td class="td-mono td-right">35 days</td>
+        </tr>
+        <tr data-cat="solawave">
+          <td class="td-adv"><strong>Adrianna Ellington with Solawave</strong><span class="td-niche">Solawave niche</span></td>
+          <td class="td-copy">“For those little areas you want to give a bit more attention ✨ The Solawave Wand glides over your skin with LightBoost Activating Serum, combining red light, gentle …”</td>
+          <td class="td-mono">Dec 13, 2026</td>
+          <td class="td-mono td-right">14 days</td>
+        </tr>
+        <tr data-cat="solawave">
+          <td class="td-adv"><strong>Solawave</strong><span class="td-niche">Solawave niche</span></td>
+          <td class="td-copy">“Getting ready starts long before picking an outfit. There’s the robe, the skincare, and a little time with the Solawave wand before everything else. If that part of …”</td>
+          <td class="td-mono">Dec 24, 2026</td>
+          <td class="td-mono td-right">3 days</td>
+        </tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <div class="section-intro">
+      <h2>What lands in your inbox.</h2>
+      <p>One clean, structured PDF per brand. No 40-slide agency filler deck — every page is built to be used by a founder, scriptwriter or video editor immediately.</p>
+    </div>
+    <div class="ledger">
+      <div class="ledger-row"><h3>Competitor ad teardown</h3><div><p>Observed patterns from active ads in your product's niche, with concrete ad references and days-active context, plus the creative gaps competitors are leaving open.</p><div class="detail-line">Evidence appendix with ad library IDs &amp; dates</div></div></div>
+      <div class="ledger-row"><h3>Five creative angles</h3><div><p>Five distinct strategic lanes, each mapped to a target persona, core emotional driver, specific objection handled, and a ready-to-use lead hook.</p><div class="detail-line">Persona · Emotion · Objection · Lead hook</div></div></div>
+      <div class="ledger-row"><h3>Twenty-hook swipe bank</h3><div><p>Twenty punchy opening lines (under 14 words each) built for TikTok and Meta Reels retention — not vague generic slogans.</p><div class="detail-line">20 distinct hooks ready for A/B testing</div></div></div>
+      <div class="ledger-row"><h3>Ready-to-shoot 9:16 scripts</h3><div><p>Full vertical video scripts timed to ~23–28 seconds, with beat-by-beat on-screen text, spoken voiceover, visual direction and honest CTA. Starter includes 2 scripts, Full Pack includes 5.</p><div class="detail-line">Hook · Beats · On-screen text · VO · CTA</div></div></div>
+      <div class="ledger-row"><h3>Test &amp; scale roadmap</h3><div><p>A practical testing sequence explaining which variables to isolate, what metrics to watch, and when to kill or scale an angle in your ad account.</p><div class="detail-line">Included in Full Pack ($149) and Agency Batch ($349)</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="samples" class="dark-band">
+  <div class="wrap">
+    <div class="section-intro">
+      <h2>See our scripts turned into <em>rendered video ads.</em></h2>
+      <p>We rendered six 9:16 concept ads from our sample packs using local AI voiceover and captions. Transparent spec concepts made from public data — not paid client campaigns.</p>
+    </div>
+    <div class="tab-group dark-tabs" role="tablist" aria-label="Filter video samples" id="videoTabs">
+      <button class="tab-btn" role="tab" aria-selected="true" data-filter="all">All 6 videos</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-filter="petlibro">Pet Hydration</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-filter="medicube">K-Beauty Device</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-filter="solawave">Red Light Therapy</button>
+    </div>
+    <div class="video-grid" id="videoGrid">
+      <figure class="video-item" data-cat="petlibro">
+        <div class="video-frame"><video controls playsinline preload="none" poster="demos/petlibro_ad_1.jpg" src="demos/petlibro_ad_1.mp4"></video></div>
+        <figcaption><div class="video-cap"><h3>The Vet Visit Proof</h3><span>PET HYDRATION</span></div><p class="video-sub">Angle: Vet-ready hydration data</p></figcaption>
+      </figure>
+      <figure class="video-item" data-cat="petlibro">
+        <div class="video-frame"><video controls playsinline preload="none" poster="demos/petlibro_ad_2.jpg" src="demos/petlibro_ad_2.mp4"></video></div>
+        <figcaption><div class="video-cap"><h3>No Cords, No Stress</h3><span>PET HYDRATION</span></div><p class="video-sub">Angle: Cordless placement freedom</p></figcaption>
+      </figure>
+      <figure class="video-item" data-cat="medicube">
+        <div class="video-frame"><video controls playsinline preload="none" poster="demos/medicube_ad_1.jpg" src="demos/medicube_ad_1.mp4"></video></div>
+        <figcaption><div class="video-cap"><h3>Serum Absorption Test</h3><span>K-BEAUTY</span></div><p class="video-sub">Angle: Glass skin serum optimization</p></figcaption>
+      </figure>
+      <figure class="video-item" data-cat="medicube">
+        <div class="video-frame"><video controls playsinline preload="none" poster="demos/medicube_ad_2.jpg" src="demos/medicube_ad_2.mp4"></video></div>
+        <figcaption><div class="video-cap"><h3>Derm Budget Hack</h3><span>K-BEAUTY</span></div><p class="video-sub">Angle: Derm-visit replacement</p></figcaption>
+      </figure>
+      <figure class="video-item" data-cat="solawave">
+        <div class="video-frame"><video controls playsinline preload="none" poster="demos/solawave_ad_1.jpg" src="demos/solawave_ad_1.mp4"></video></div>
+        <figcaption><div class="video-cap"><h3>The 3-Minute Alternative</h3><span>RED LIGHT</span></div><p class="video-sub">Angle: Convenience vs bulky masks</p></figcaption>
+      </figure>
+      <figure class="video-item" data-cat="solawave">
+        <div class="video-frame"><video controls playsinline preload="none" poster="demos/solawave_ad_2.jpg" src="demos/solawave_ad_2.mp4"></video></div>
+        <figcaption><div class="video-cap"><h3>HSA/FSA Skincare Hack</h3><span>RED LIGHT</span></div><p class="video-sub">Angle: Tax-free skincare spend</p></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
 <section id="pdfs">
   <div class="wrap">
-    <span class="eyebrow">Full sample deliverables</span>
-    <h2>Download 3 complete PDF packs. Free.</h2>
-    <p class="sub">Inspect the exact document format, hook quality and script depth before spending a single dollar.</p>
-    <div class="pdf-grid">
-      <div class="pdf-card reveal">
-        <div class="doc-mock">
-          <div class="doc-band"><small>SignalCut · Creative Pack</small><h4>Petlibro Dockstream</h4></div>
-          <div class="doc-body"><div class="doc-line cyan"></div><div class="doc-line"></div><div class="doc-line short"></div><div class="doc-line"></div></div>
-        </div>
-        <h3>Pet Hydration Pack</h3>
-        <p class="muted">Biofilm &amp; slime objection, hydration tracking, cordless placement vs generic pet-store ads.</p>
+    <div class="section-intro">
+      <h2>Download the full sample packs. <em>Free.</em></h2>
+      <p>Don't take our word for quality. Read all three 7-section PDF reports before spending a dollar.</p>
+    </div>
+    <div class="pdf-rows">
+      <div class="pdf-row">
+        <div><h3>Pet Hydration Pack</h3><div class="pdf-meta">PETLIBRO DOCKSTREAM · $79.99</div></div>
         <blockquote>“My vet asked for my cat's water intake, and I showed him this app.”</blockquote>
-        <ul><li>Real competitor ad patterns &amp; days active</li><li>5 angles + 20-hook swipe bank</li><li>5 full 9:16 scripts + test plan</li></ul>
-        <a class="btn btn-ghost" href="demos/SignalCut_Creative_Pack_petlibro.pdf" download>Download free PDF ↓</a>
+        <a class="btn btn-outline" href="demos/SignalCut_Creative_Pack_petlibro.pdf" download><svg><use href="#i-down"/></svg>Download PDF</a>
       </div>
-      <div class="pdf-card reveal">
-        <div class="doc-mock">
-          <div class="doc-band"><small>SignalCut · Creative Pack</small><h4>Medicube Booster Pro</h4></div>
-          <div class="doc-body"><div class="doc-line cyan"></div><div class="doc-line"></div><div class="doc-line short"></div><div class="doc-line"></div></div>
-        </div>
-        <h3>K-Beauty Device Pack</h3>
-        <p class="muted">Skepticism around expensive devices, serum waste objection, clinic cost comparison.</p>
+      <div class="pdf-row">
+        <div><h3>K-Beauty Device Pack</h3><div class="pdf-meta">MEDICUBE BOOSTER PRO</div></div>
         <blockquote>“Stop wasting expensive serums—boost their absorption with electroporation technology.”</blockquote>
-        <ul><li>Real competitor ad patterns &amp; days active</li><li>5 angles + 20-hook swipe bank</li><li>5 full 9:16 scripts + test plan</li></ul>
-        <a class="btn btn-ghost" href="demos/SignalCut_Creative_Pack_medicube.pdf" download>Download free PDF ↓</a>
+        <a class="btn btn-outline" href="demos/SignalCut_Creative_Pack_medicube.pdf" download><svg><use href="#i-down"/></svg>Download PDF</a>
       </div>
-      <div class="pdf-card reveal">
-        <div class="doc-mock">
-          <div class="doc-band"><small>SignalCut · Creative Pack</small><h4>Solawave 4-in-1 Wand</h4></div>
-          <div class="doc-body"><div class="doc-line cyan"></div><div class="doc-line"></div><div class="doc-line short"></div><div class="doc-line"></div></div>
-        </div>
-        <h3>Red Light Therapy Pack</h3>
-        <p class="muted">Bulky LED masks vs 3-minute wand, first-timer skepticism, HSA/FSA angle.</p>
+      <div class="pdf-row">
+        <div><h3>Red Light Therapy Pack</h3><div class="pdf-meta">SOLAWAVE 4-IN-1 WAND · $189</div></div>
         <blockquote>“Stop spending 20 minutes under a bulky LED facial mask every single day.”</blockquote>
-        <ul><li>Real competitor ad patterns &amp; days active</li><li>5 angles + 20-hook swipe bank</li><li>5 full 9:16 scripts + test plan</li></ul>
-        <a class="btn btn-ghost" href="demos/SignalCut_Creative_Pack_solawave.pdf" download>Download free PDF ↓</a>
+        <a class="btn btn-outline" href="demos/SignalCut_Creative_Pack_solawave.pdf" download><svg><use href="#i-down"/></svg>Download PDF</a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="pricing" class="alt-bg">
+<section id="pricing">
   <div class="wrap">
-    <div class="center">
-      <span class="eyebrow">Simple launch pricing</span>
-      <h2>Less than one hour of a freelance strategist.</h2>
-      <p class="sub">Start small for $39 to test the quality on your own product, or go straight for the full pack. Secure checkout on Whop.</p>
+    <div class="section-intro">
+      <h2>Clear pricing. <em>Fast turnaround.</em></h2>
+      <p>Start with a $39 trial on one product URL, or get the full 5-script pack. Agency batches are delivered white-label ready.</p>
     </div>
-    <div class="pricing">
-      <div class="price-card reveal">
-        <span class="eyebrow">Starter · Low-risk trial</span>
-        <div class="price">$39</div>
-        <p class="muted">Starter Hook &amp; Angle Pack · <strong style="color:#cbd5e1">12h delivery</strong></p>
+    <div class="pricing-grid">
+      <div class="plan">
+        <div class="plan-tag">Starter Pack</div>
+        <div class="plan-price">$39</div>
+        <div class="plan-sla">Delivered within 12 hours</div>
         <ul>
-          <li>Competitor ad evidence for 1 product URL</li>
-          <li>5 strategic creative angles</li>
-          <li>20 shootable hooks</li>
-          <li>2 ready-to-shoot 9:16 scripts</li>
-          <li>PDF delivered to your inbox</li>
+          <li><svg><use href="#i-check"/></svg>Competitor ad evidence for 1 product URL</li>
+          <li><svg><use href="#i-check"/></svg>5 strategic creative angles</li>
+          <li><svg><use href="#i-check"/></svg>20 shootable hooks</li>
+          <li><svg><use href="#i-check"/></svg>2 full 9:16 video ad scripts</li>
+          <li><svg><use href="#i-check"/></svg>Delivered as a clean PDF</li>
         </ul>
-        <a class="btn btn-ghost" style="width:100%" href="https://whop.com/checkout/ch_SRS4BKKRlHNZuIr/">Start for $39 →</a>
+        <a class="btn btn-outline" href="https://whop.com/checkout/ch_SRS4BKKRlHNZuIr/">Start for $39 <svg><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="price-card featured reveal">
-        <span class="pop-badge">Most popular</span>
-        <span class="eyebrow">Full Pack · For DTC brands</span>
-        <div class="price">$149 <s>$299</s></div>
-        <p class="muted">Custom Creative Intelligence Pack · <strong style="color:#cbd5e1">24h delivery</strong></p>
+      <div class="plan featured">
+        <div class="plan-tag">Full Creative Pack — Most popular</div>
+        <div class="plan-price">$149 <s>$299</s></div>
+        <div class="plan-sla">Delivered within 24 hours</div>
         <ul>
-          <li>Full competitor ad teardown for your URL</li>
-          <li>5 creative angles + 20 hooks</li>
-          <li>5 full 9:16 video ad scripts</li>
-          <li>Kill / scale A/B testing roadmap</li>
-          <li>Priority inbox delivery</li>
+          <li><svg><use href="#i-check"/></svg>Full competitor ad teardown for your URL</li>
+          <li><svg><use href="#i-check"/></svg>5 creative angles + 20 hooks</li>
+          <li><svg><use href="#i-check"/></svg>5 full 9:16 video ad scripts</li>
+          <li><svg><use href="#i-check"/></svg>Kill &amp; scale testing roadmap</li>
+          <li><svg><use href="#i-check"/></svg>Evidence appendix included</li>
         </ul>
-        <a class="btn btn-primary" style="width:100%" href="https://whop.com/checkout/ch_QDzEOOriVSOg50Q/">Get the Full Pack — $149 →</a>
+        <a class="btn btn-primary" href="https://whop.com/checkout/ch_QDzEOOriVSOg50Q/">Get the Full Pack — $149 <svg><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="price-card reveal">
-        <span class="eyebrow">Agency Batch · White-label</span>
-        <div class="price">$349</div>
-        <p class="muted">White-Label Agency Batch · <strong style="color:#cbd5e1">48h delivery</strong></p>
+      <div class="plan">
+        <div class="plan-tag">Agency Batch — White-label</div>
+        <div class="plan-price">$349</div>
+        <div class="plan-sla">Delivered within 48 hours</div>
         <ul>
-          <li>3 full client packs (3 brands) OR 15 scripts</li>
-          <li>White-label formatting, no SignalCut branding</li>
-          <li>Recurring weekly batch capacity</li>
-          <li>Resell under your own agency pricing</li>
-          <li>25% affiliate commission option</li>
+          <li><svg><use href="#i-check"/></svg>3 full client packs (3 brands) or 15 scripts</li>
+          <li><svg><use href="#i-check"/></svg>White-label format — your brand, not ours</li>
+          <li><svg><use href="#i-check"/></svg>Resell under your own agency pricing</li>
+          <li><svg><use href="#i-check"/></svg>Recurring weekly batch capacity</li>
+          <li><svg><use href="#i-check"/></svg>25% affiliate option available</li>
         </ul>
-        <a class="btn btn-ghost" style="width:100%" href="https://whop.com/checkout/ch_TK37vht9jXZpL0P/">Order Agency Batch →</a>
+        <a class="btn btn-outline" href="https://whop.com/checkout/ch_TK37vht9jXZpL0P/">Order Agency Batch <svg><use href="#i-arrow"/></svg></a>
       </div>
     </div>
-    <div class="guarantee">
-      <span style="font-size:26px;line-height:1">🛡️</span>
-      <div><b>On-time delivery guarantee:</b> 12h for Starter, 24h for Full Pack, 48h for Agency Batch — starting once we receive your product URL. If we miss the deadline, email us for a 100% refund. Questions or crypto payment (USDT/USDC)? Email <a href="mailto:d4structor.hd@gmail.com" style="color:var(--cyan)">d4structor.hd@gmail.com</a>.</div>
-    </div>
-  </div>
-</section>
 
-<section id="affiliate" style="padding: 40px 0;">
-  <div class="wrap">
-    <div class="aff-banner">
-      <div style="max-width:650px">
-        <span class="eyebrow">Partner program · 25%</span>
-        <h3 style="font-size:26px;margin:10px 0 8px">Earn 25% on every pack you refer.</h3>
-        <p style="color:var(--muted);font-size:15px">Know a Shopify founder or an agency drowning in creative briefs? Share SignalCut and earn 25% commission per sale ($9.75 to $87.25 per order). Apply from the Whop store page.</p>
+    <div class="order-steps">
+      <div class="order-step"><h3><span>1</span>Pay securely on Whop</h3><p>Card checkout in USD. Enter your product URL and any niche notes in the checkout field.</p></div>
+      <div class="order-step"><h3><span>2</span>We research &amp; build</h3><p>We scrape live competitor ads and your product page, then produce your custom strategy and scripts.</p></div>
+      <div class="order-step"><h3><span>3</span>PDF arrives by email</h3><p>Sent straight to your checkout inbox within 12, 24 or 48 hours depending on your plan.</p></div>
+    </div>
+
+
+    <div style="margin-top:28px; background:#151412; color:#F5F2EA; border-radius:8px; padding:30px 32px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px;">
+      <div style="max-width:680px;">
+        <div style="font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#FF8A75; margin-bottom:8px;">Monthly Creative Retainer · Cancel anytime</div>
+        <h3 style="font-family:var(--serif); font-size:34px; font-weight:400; margin-bottom:8px; color:#F5F2EA;">Never run out of ad angles again — $499/month.</h3>
+        <p style="color:#D6D1C7; font-size:15px; margin:0;">4 weekly creative drops per month: fresh competitor ad monitoring, <strong>80 hooks + 20 new 9:16 scripts per month</strong> (20 hooks + 5 scripts every week) for up to 3 product URLs. White-label included.</p>
       </div>
-      <a class="btn btn-primary" href="https://whop.com/signalcut-162e/">Become an affiliate →</a>
+      <a class="btn btn-signal" href="https://whop.com/checkout/plan_OyT8ikUkER0B7">Subscribe — $499/mo <svg><use href="#i-arrow"/></svg></a>
+    </div>
+
+    <div class="honest-note">
+      <strong>Brutal honesty, upfront:</strong> Nobody can guarantee a hook will go viral or promise a specific ROAS before ad spend is tested. What we commit to is real competitor evidence and on-time delivery: <strong>if we miss your stated delivery window, you get a 100% refund</strong> (just email us with your order ID). Want to pay in USDT/USDC directly instead of card, or need a custom bulk quote? Write to <a href="mailto:d4structor.hd@gmail.com">d4structor.hd@gmail.com</a>.
     </div>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap">
-    <div class="center">
-      <span class="eyebrow">FAQ</span>
-      <h2>Questions before ordering?</h2>
-    </div>
-    <div class="faq-list">
-      <details open><summary>How do I submit my product after paying?</summary><p>On the checkout page there is a field for your product URL and notes. After purchase, Whop's confirmation page also links to our delivery instructions page where you can submit the URL in 30 seconds.</p></details>
-      <details><summary>Can I see the quality before paying $149?</summary><p>Yes — download the 3 full free sample PDFs and watch all 6 rendered sample videos right on this page, or start with the $39 Starter Pack for one product URL.</p></details>
-      <details><summary>Do you promise ROAS or viral results?</summary><p>No. Anyone promising specific ROAS from hooks alone is lying to you. We guarantee structured, evidence-backed competitor research and shootable creative angles delivered on time.</p></details>
-      <details><summary>Can I pay in crypto (USDT / USDC)?</summary><p>Yes. Card payments run through Whop (USD). For direct USDT/USDC payment or custom bulk volumes, email d4structor.hd@gmail.com before ordering.</p></details>
-      <details><summary>Can agencies resell the packs to their own clients?</summary><p>Yes. The Agency White-Label Batch is built for that: unbranded formatting you can hand directly to your clients or creators.</p></details>
+    <div class="section-intro"><h2>Frequently asked questions.</h2></div>
+    <div class="faq-wrap">
+      <details open><summary>How do I send my product link after checkout?<svg><use href="#i-plus"/></svg></summary><p>There is a required field directly on the Whop checkout page for your product URL and notes. You can also use our post-purchase delivery page linked on your confirmation screen.</p></details>
+      <details><summary>Can I test SignalCut before spending $149?<svg><use href="#i-plus"/></svg></summary><p>Yes. Download any of the 3 complete sample PDFs for free on this page, copy 10 free hooks above, or buy the $39 Starter Pack for one product URL.</p></details>
+      <details><summary>What if you miss the delivery deadline?<svg><use href="#i-plus"/></svg></summary><p>Email d4structor.hd@gmail.com with your Whop order ID and we issue a full refund to your original payment method through Whop.</p></details>
+      <details><summary>Can I pay in crypto instead of by credit card?<svg><use href="#i-plus"/></svg></summary><p>Yes. Email d4structor.hd@gmail.com with the pack you want and we will share our USDT/USDC payment details before you send anything.</p></details>
+      <details><summary>Can agencies put their own logo on the deliverables?<svg><use href="#i-plus"/></svg></summary><p>Yes — the Agency White-Label Batch ($349) is delivered in a clean unbranded layout for you to present under your own agency name.</p></details>
+      <details><summary>How do I earn the 25% affiliate commission?<svg><use href="#i-plus"/></svg></summary><p>All three products have Whop's affiliate program enabled at 25% commission per referred sale. Visit our Whop store page to apply and get your referral link.</p></details>
     </div>
   </div>
 </section>
 
-<section style="padding-top: 10px;">
-  <div class="wrap">
-    <div class="final-cta">
-      <span class="eyebrow">Ready to test your next angle?</span>
-      <h2 style="margin-top:12px">Get 20 hooks for your product in 12 hours.</h2>
-      <p style="color:var(--muted);max-width:540px;margin:0 auto 28px;">Download a free PDF above to judge the work yourself — then let us do the research grind for your own offer.</p>
-      <div class="hero-cta" style="justify-content:center">
-        <a class="btn btn-primary" href="https://whop.com/checkout/ch_SRS4BKKRlHNZuIr/">Get Starter Pack — $39</a>
-        <a class="btn btn-ghost" href="https://whop.com/checkout/ch_QDzEOOriVSOg50Q/">Full Pack — $149</a>
-      </div>
+<section class="closing">
+  <div class="wrap closing-inner">
+    <div>
+      <h2>One URL in. <em>Twenty hooks out.</em></h2>
+      <p>Join the brands and agencies replacing manual Ad Library scrolling with structured creative intelligence.</p>
+    </div>
+    <div class="hero-actions" style="margin:0">
+      <a class="btn btn-signal" href="https://whop.com/checkout/ch_SRS4BKKRlHNZuIr/">Order Starter — $39 <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-outline" href="https://whop.com/signalcut-162e/">Visit Whop store</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p><strong>SignalCut</strong> · Creative Intelligence Studio · <a href="https://whop.com/signalcut-162e/">Whop Store</a> · <a href="ai-in-action.html">Technical Pipeline</a> · <a href="delivery.html">After-Purchase Delivery</a></p>
-    <p style="margin-top:10px;">Sample packs and videos on this page are independent spec concepts produced from public Shopify product catalogs and the public Meta Ad Library (US) on December 27, 2026. SignalCut is not affiliated with, endorsed by, or partnered with Petlibro, Medicube or Solawave. Trademarks belong to their respective owners.</p>
+    <div class="foot-top">
+      <span>SignalCut — Creative Intelligence Studio</span>
+      <div class="foot-links">
+        <a href="https://whop.com/signalcut-162e/">Whop Store</a>
+        <a href="delivery.html">Post-purchase Delivery</a>
+        <a href="ai-in-action.html">How Our Pipeline Works</a>
+        <a href="mailto:d4structor.hd@gmail.com">d4structor.hd@gmail.com</a>
+      </div>
+    </div>
+    <p>Sample packs and rendered concept videos on this page were produced independently from public Shopify product catalogs and the public Meta Ad Library (US) on December 27, 2026. SignalCut is not affiliated with, endorsed by, or partnered with Petlibro, Medicube or Solawave. Product names and trademarks belong to their respective owners.</p>
   </div>
 </footer>
 
-<div class="mobile-bar">
-  <a class="btn btn-ghost" href="#samples">Watch samples</a>
-  <a class="btn btn-primary" href="https://whop.com/checkout/ch_SRS4BKKRlHNZuIr/">Get pack · $39 →</a>
-</div>
-
 <script>
-  document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const f = btn.dataset.filter;
-      document.querySelectorAll('.vid-card').forEach(c => {
-        const show = f === 'all' || c.dataset.cat === f;
-        c.style.display = show ? '' : 'none';
-        if (!show) { const v = c.querySelector('video'); if (v) v.pause(); }
-      });
+const HOOKS = {"petlibro": ["My vet asked for my cat's water intake, and I showed him this app.", "Is your cat actually drinking enough water, or just playing with it?", "Why switching to a cordless water fountain changed my cat’s daily routine.", "Stagnant water bowls might be keeping your cat chronically dehydrated.", "Here’s how I track my cat’s daily hydration directly from my phone.", "Stop placing pet water fountains right next to ugly wall outlets.", "The smart water fountain that sends hydration updates straight to your app.", "Your cat’s natural instinct is to reject still water in regular bowls.", "I had no idea how little water my cat drank until I saw the app data.", "Cordless design means fresh running water anywhere in your house."], "medicube": ["Stop wasting expensive serums—boost their absorption with electroporation technology.", "Why buy six beauty tools when one device combines microcurrent, EMS, and LED?", "I canceled my clinical facial after discovering Korean home electroporation.", "No sticky conductive gel needed—use this device over your favorite serum.", "How to get Korean glass skin without spending thousands at the clinic.", "This 6-in-1 tool uses microcurrent and EMS to contour your facial lines.", "Is your serum sitting on top of your skin? Try electroporation absorption.", "Four custom modes and six clinical technologies in one K-beauty device.", "Refine visible pores using electric needle technology in Air Shot mode.", "My husband bought me this 6-in-1 tool and saved our beauty budget."], "solawave": ["Stop spending 20 minutes under a bulky LED facial mask every single day.", "The 3-minute morning robe ritual that completely transforms your makeup base.", "Did you know your HSA or FSA card covers this red light wand?", "Four skincare clinic technologies squeezed into one handheld daily red light wand.", "Why applying serum without galvanic current is wasting your best skincare products.", "Three minutes, five times a week, to visibly plump fine lines at home.", "Watch therapeutic warmth and red light melt away morning under-eye puffiness.", "If you still do skincare in your bathrobe, you need this 3-minute tool.", "The secret to smooth skincare glide without sticky residue or skin dragging.", "FDA-cleared red light therapy you can actually take anywhere in your bag."]};
+let currentNiche = 'petlibro';
+
+function renderHooks(niche) {
+  currentNiche = niche;
+  const list = document.getElementById('hooksList');
+  list.innerHTML = '';
+  (HOOKS[niche] || []).forEach((h, i) => {
+    const li = document.createElement('li');
+    const num = document.createElement('span');
+    num.className = 'hook-num';
+    num.textContent = String(i + 1).padStart(2, '0');
+    const txt = document.createElement('span');
+    txt.className = 'hook-text';
+    txt.textContent = h;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-one';
+    btn.textContent = 'Copy';
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(h);
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1800);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = h; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
+        btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy', 1800);
+      }
+    });
+    li.append(num, txt, btn);
+    list.appendChild(li);
+  });
+}
+
+document.querySelectorAll('#hookTabs .tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#hookTabs .tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
+    btn.setAttribute('aria-selected', 'true');
+    renderHooks(btn.dataset.niche);
+  });
+});
+
+document.getElementById('copyAllBtn').addEventListener('click', async function() {
+  const all = (HOOKS[currentNiche] || []).map((h, i) => `${i + 1}. ${h}`).join('\n');
+  const label = this.querySelector('span');
+  try {
+    await navigator.clipboard.writeText(all);
+  } catch (e) {
+    const ta = document.createElement('textarea'); ta.value = all; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  }
+  label.textContent = 'All 10 hooks copied';
+  setTimeout(() => { label.textContent = 'Copy all 10 hooks'; }, 2000);
+});
+
+document.querySelectorAll('#videoTabs .tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#videoTabs .tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
+    btn.setAttribute('aria-selected', 'true');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('#videoGrid .video-item').forEach(item => {
+      const show = f === 'all' || item.dataset.cat === f;
+      item.style.display = show ? '' : 'none';
+      if (!show) { const v = item.querySelector('video'); if (v) v.pause(); }
     });
   });
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+});
+
+renderHooks('petlibro');
 </script>
+<script src="assistant.js"></script>
 </body>
 </html>
