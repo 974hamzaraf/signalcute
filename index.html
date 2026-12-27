@@ -66,7 +66,7 @@
   .pdf-card ul { list-style: none; margin: 0 0 24px; font-size: 13.5px; color: #cbd5e1; flex: 1; }
   .pdf-card li { padding: 5px 0 5px 22px; position: relative; }
   .pdf-card li::before { content: '✓'; position: absolute; left: 0; color: var(--cyan); font-weight: 700; }
-  .pricing { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+  .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
   .price-card { background: linear-gradient(180deg, rgba(34,211,238,.06), rgba(16,25,43,1)); border: 1px solid rgba(34,211,238,.35); border-radius: 20px; padding: 34px; position: relative; }
   .price { font-size: 52px; font-weight: 800; letter-spacing: -.04em; margin: 14px 0 4px; }
   .price s { font-size: 22px; color: var(--muted); font-weight: 500; margin-left: 10px; }
@@ -91,8 +91,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ItemList","itemListElement":[
- {"@type":"Offer","position":1,"price":"149","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://whop.com/checkout/ch_QDzEOOriVSOg50Q/","itemOffered":{"@type":"Service","name":"Custom Creative Intelligence Pack — 24h Delivery"}},
- {"@type":"Offer","position":2,"price":"349","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://whop.com/checkout/ch_TK37vht9jXZpL0P/","itemOffered":{"@type":"Service","name":"Agency White-Label Batch — 3 Packs or 15 Scripts"}}
+ {"@type":"Offer","position":1,"price":"39","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://whop.com/checkout/ch_SRS4BKKRlHNZuIr/","itemOffered":{"@type":"Service","name":"Starter Hook & Angle Pack — 12h Delivery"}},
+ {""@type":"Offer","position":2,"price":"149","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://whop.com/checkout/ch_QDzEOOriVSOg50Q/","itemOffered":{"@type":"Service","name":"Custom Creative Intelligence Pack — 24h Delivery"}},
+ {"@type":"Offer","position":3,"price":"349","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://whop.com/checkout/ch_TK37vht9jXZpL0P/","itemOffered":{"@type":"Service","name":"Agency White-Label Batch — 3 Packs or 15 Scripts"}}
 ]}
 </script>
 </head>
@@ -280,28 +281,40 @@
   <div class="wrap">
     <span class="eyebrow">Simple launch pricing</span>
     <h2>Pay less than one hour of a freelance creative strategist.</h2>
-    <div class="pricing" style="margin-top: 36px;">
+    <div class="pricing" id="pricing-grid">
       <div class="price-card">
-        <span class="eyebrow">For DTC brands & Shopify founders</span>
+        <span class="eyebrow">Try us on 1 product URL</span>
+        <div class="price">$39</div>
+        <p class="muted">Starter Hook &amp; Angle Pack · 12h delivery</p>
+        <ul>
+          <li>✓ Competitor ad evidence for YOUR product URL</li>
+          <li>✓ 5 creative angles + 20 shootable hooks</li>
+          <li>✓ 2 ready-to-shoot 9:16 video scripts</li>
+          <li>✓ Affiliate program: earn 25% ($9.75) per referral</li>
+        </ul>
+        <a class="btn btn-outline" style="width:100%" href="https://whop.com/checkout/ch_SRS4BKKRlHNZuIr/">Start for $39 →</a>
+      </div>
+      <div class="price-card">
+        <span class="eyebrow">For DTC brands &amp; Shopify founders</span>
         <div class="price">$149 <s>$299</s></div>
         <p class="muted">One Custom Creative Intelligence Pack · 24h delivery</p>
         <ul>
           <li>✓ Custom teardown of competitors for YOUR product URL</li>
           <li>✓ 5 creative angles + 20 hooks + 5 full 9:16 scripts</li>
           <li>✓ Test &amp; scale kill-criteria roadmap</li>
-          <li>✓ Affiliate program available: earn 25% ($37.25) per referral</li>
+          <li>✓ Affiliate program: earn 25% ($37.25) per referral</li>
         </ul>
         <a class="btn btn-primary" style="width:100%" href="https://whop.com/checkout/ch_QDzEOOriVSOg50Q/">Checkout securely via Whop →</a>
       </div>
       <div class="price-card">
-        <span class="eyebrow">For performance & creative agencies</span>
-        <div class="price">$349 <s>$597</s></div>
+        <span class="eyebrow">For performance &amp; creative agencies</span>
+        <div class="price">$349</div>
         <p class="muted">White-label Agency Batch · 48h delivery</p>
         <ul>
           <li>✓ 3 full client Packs (3 brands) OR 15 custom video scripts</li>
           <li>✓ White-label formatting — your brand, no SignalCut logo</li>
           <li>✓ Recurring weekly batch capacity for client retainers</li>
-          <li>✓ Built to resell to your clients at 2x–4x markup</li>
+          <li>✓ Unbranded resale under your own agency pricing</li>
         </ul>
         <a class="btn btn-primary" style="width:100%" href="https://whop.com/checkout/ch_TK37vht9jXZpL0P/">Checkout White-Label Batch →</a>
       </div>
